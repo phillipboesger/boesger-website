@@ -6,10 +6,11 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Bösger Digital Design</title>
 <meta name="description" content="The design guide of Bösger Digital: brand, tokens, components, templates and the rules AI follows.">
-<link rel="icon" href="../assets/images/brand-icon-cyan.png">
+<link rel="icon" href="../assets/logo/boesger-digital-icon.svg">
 <link rel="stylesheet" href="components/fonts.css">
 <link rel="stylesheet" href="tokens/tokens.css">
 <link rel="stylesheet" href="components/components.css">
+<script src="icons/catalog.js"></script>
 <style>
 /* VOICE work: a reference people and agents look things up in, calm and exact
    IDEA the guide is built from its own system: Night stage on top, Day pages below, live components
@@ -23,7 +24,7 @@ body { margin: 0; overflow-x: clip; }
 .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
 .hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + clamp(40px, 6vw, 72px)); padding-bottom: clamp(32px, 5vw, 56px); }
 .hero-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-6); align-items: end; margin-bottom: var(--space-6); }
-.hero-head .logo { height: 44px; width: auto; display: block; margin-bottom: var(--space-6); }
+.hero-head .logo { height: 40px; width: auto; display: block; margin-bottom: var(--space-6); }
 .hero-head h1 { font: 800 clamp(2.4rem, 5.4vw, 4rem)/1 var(--font-sans); letter-spacing: -0.045em; color: var(--white); margin: 0 0 var(--space-4); }
 .hero-head p { margin: 0; }
 .status { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--color-surface-glass); border: 1px solid var(--color-border-subtle); font-size: 14px; }
@@ -85,6 +86,15 @@ table.spec td.n { text-align: right; font-variant-numeric: tabular-nums; white-s
 .logo-tile.tint { background: var(--ocean-50); }
 .logo-tile .cap { position: absolute; left: 12px; bottom: 10px; font: 500 12px/1 var(--font-sans); color: var(--ocean-400); }
 .logo-tile.night .cap { color: var(--ocean-300); }
+.icon-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4); margin: var(--space-8) 0 var(--space-4); }
+.icon-head h3 { margin: 0; }
+.icon-search { max-width: 320px; }
+.icon-groups h4 { font: 600 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); margin: var(--space-5) 0 var(--space-3); }
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-2); }
+.icon-cell { display: grid; justify-items: center; gap: 6px; padding: var(--space-3) var(--space-2); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); text-align: center; min-width: 0; }
+.icon-cell .bd-icon { width: 24px; height: 24px; }
+.icon-cell b { font: 600 12px/1.2 var(--font-mono); overflow-wrap: anywhere; }
+.icon-cell small { font: 400 11px/1.3 var(--font-sans); color: var(--color-text-muted); overflow-wrap: anywhere; }
 .clear { outline: 2px dashed color-mix(in srgb, var(--cyan-500) 70%, transparent); outline-offset: 18px; }
 /* Colour */
 .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
@@ -176,7 +186,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   <div class="wrap">
     <div class="hero-head">
       <div>
-        <img class="logo" src="../assets/images/boesger-digital-wordmark.png" alt="Bösger Digital">
+        <img class="logo" src="../assets/logo/boesger-digital-logo-on-dark.svg" alt="Bösger Digital">
         <h1>One look for everything Bösger Digital ships.</h1>
         <p class="bd-lead">Website, blog, LinkedIn, apps, slides, documents and invoices follow the same tokens and rules. People read this page. AI reads <span class="tok">DESIGN.md</span> and the token files next to it.</p>
       </div>
@@ -201,7 +211,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
-    <a href="#principles">Principles</a><a href="#brand">Brand</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#shape">Shape and motion</a><a href="#imagery">Icons and imagery</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#apps">Apps</a><a href="#voice">Voice</a><a href="#channels">Channels</a><a href="#templates">Templates</a><a href="#ai">For AI</a><a href="#a11y">Accessibility</a><a href="#governance">Governance</a><a href="#decisions">Open decisions</a>
+    <a href="#principles">Principles</a><a href="#brand">Brand</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#shape">Shape and motion</a><a href="#imagery">Icons and imagery</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#apps">Apps</a><a href="#voice">Voice</a><a href="#channels">Channels</a><a href="#templates">Templates</a><a href="#ai">For AI</a><a href="#a11y">Accessibility</a><a href="#governance">Governance</a><a href="#decisions">Decisions</a>
   </div>
 </nav>
 
@@ -223,7 +233,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   <div class="arch">
     <div class="arch-col master">
       <h3>Master brand</h3>
-      <img src="../assets/images/boesger-digital-wordmark.png" alt="Bösger Digital" style="height:46px;width:auto">
+      <img src="../assets/logo/boesger-digital-logo-on-dark.svg" alt="Bösger Digital" style="height:41px;width:auto">
       <small>Bösger Digital: boesger.com, the blog polarion.boesger.com, LinkedIn, offers, invoices, slides, talks. Full logo, Night stage, Ocean Bright palette.</small>
     </div>
     <div class="arch-col endorsed">
@@ -246,24 +256,33 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 <section class="band" id="logo"><div class="wrap">
   <div class="sec-head"><div><span class="num">03</span><h2>Logo</h2></div><p>The brain-and-gear mark with the stacked wordmark, in its cyan gradient. Logo cyan <span class="tok">#01BFFB</span> belongs to the logo files only and is never used for UI or text.</p></div>
   <div class="logo-tiles">
-    <div class="logo-tile night"><img class="clear" src="../assets/images/boesger-digital-wordmark.png" alt="Logo on Night"><span class="cap">On Night, clear space shown</span></div>
-    <div class="logo-tile day"><img src="../assets/images/boesger-digital-wordmark.png" alt="Logo on white"><span class="cap">On white</span></div>
-    <div class="logo-tile tint"><img src="../assets/images/brand-icon-cyan.png" alt="Icon only" style="max-height:96px"><span class="cap">Icon alone: favicon, avatar, app footer</span></div>
+    <div class="logo-tile night"><img class="clear" src="../assets/logo/boesger-digital-logo-on-dark.svg" alt="Logo on Night"><span class="cap">On Night: on-dark file, clear space shown</span></div>
+    <div class="logo-tile day"><img src="../assets/logo/boesger-digital-logo.svg" alt="Logo on white"><span class="cap">On white: standard file</span></div>
+    <div class="logo-tile tint"><img src="../assets/logo/boesger-digital-icon.svg" alt="Icon only" style="max-height:96px"><span class="cap">Icon alone: favicon, avatar, app footer</span></div>
   </div>
+  <div class="scroll" style="margin-top:var(--space-6)"><table class="spec">
+    <thead><tr><th>File in <span class="tok">assets/logo/</span></th><th>Colour</th><th>Use on</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tok">boesger-digital-logo.svg</span>, <span class="tok">-icon.svg</span></td><td>Logo gradient #02CCFE to #01A4FD</td><td>White and Day surfaces, documents, invoices</td></tr>
+      <tr><td><span class="tok">boesger-digital-logo-on-dark.svg</span>, <span class="tok">-icon-on-dark.svg</span></td><td>Gradient cyan-200 to cyan-400</td><td>Night: website header and footer, social graphics, slide covers</td></tr>
+      <tr><td><span class="tok">boesger-digital-logo-white.svg</span>, <span class="tok">-icon-white.svg</span></td><td>White</td><td>Photos and one-colour print on dark</td></tr>
+      <tr><td><span class="tok">boesger-digital-logo-black.svg</span>, <span class="tok">-icon-black.svg</span></td><td>Ocean-950</td><td>Fax, stamps, one-colour print on light</td></tr>
+    </tbody>
+  </table></div>
   <div class="two" style="margin-top:var(--space-6)">
     <div>
       <h3>Rules</h3>
       <ul class="rules">
         <li>Clear space on every side is half the height of the icon.</li>
-        <li>Minimum size: wordmark 120 px wide on screen, 30 mm in print. Icon 16 px.</li>
+        <li>Minimum size: wordmark 28 px tall on screen (the website header uses 29 px), 30 mm wide in print. Icon 16 px.</li>
         <li>Top left in documents (42 mm wide on A4) and slides, bottom left in social graphics.</li>
-        <li>Use the files in <span class="tok">assets/images/</span>: wordmark, full logo, icon in cyan, white and black.</li>
+        <li>Use the SVG files in <span class="tok">assets/logo/</span>; they are cropped tight, so set the height and let the width follow. PNGs in <span class="tok">assets/images/</span> stay only where SVG is unreliable: email signature, Office files (pptx, docx) and app stores.</li>
       </ul>
     </div>
     <div>
       <h3>Never</h3>
       <ul class="rules dont">
-        <li>Recolour, brighten or filter the logo. The website header uses <code>filter: brightness(1.5)</code> today; replace it with a proper on-dark file.</li>
+        <li>Recolour, brighten or filter the logo. Pick the file made for the background.</li>
         <li>Stretch, rotate, outline, add shadows or glow.</li>
         <li>Place it on busy photos or on the cyan accent.</li>
         <li>Rebuild the wordmark in Geist. It is artwork, not text.</li>
@@ -273,7 +292,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 </div></section>
 
 <section class="band" id="colour"><div class="wrap">
-  <div class="sec-head"><div><span class="num">04</span><h2>Colour: Ocean Bright in two themes</h2></div><p>Night is the brand stage: website, product sites, social graphics, slide covers. Day is for reading and working: documents, invoices, slide content, apps, admin screens. Use the role names, never the hex.</p></div>
+  <div class="sec-head"><div><span class="num">04</span><h2>Colour: Ocean Bright in two themes</h2></div><p>Night is the default for every website and product site, social graphics and slide covers. Day is the default for everything built to work in: apps, tools, admin screens, and for documents, invoices and slide content. Use the role names, never the hex.</p></div>
   <div class="themes">
     <div class="theme-card" data-theme="night">
       <h3>Night</h3>
@@ -394,17 +413,11 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 </div></section>
 
 <section class="band" id="imagery"><div class="wrap">
-  <div class="sec-head"><div><span class="num">08</span><h2>Icons and imagery</h2></div><p>Line icons, real screenshots, real photos of real people. The node-and-line network is the brand's one illustration motif.</p></div>
+  <div class="sec-head"><div><span class="num">08</span><h2>Icons and imagery</h2></div><p>One curated icon set with Bösger names, real screenshots, real photos of real people. The node-and-line network is the brand's one illustration motif.</p></div>
   <div class="three">
     <div class="panel">
       <h3>Icons</h3>
-      <div style="display:flex;gap:14px;color:var(--color-accent);margin:var(--space-3) 0">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-      </div>
-      <p class="bd-small" style="margin:0">Web and documents: Lucide, 24 px grid, 2 px stroke, round caps. iOS: SF Symbols. Android: Material Symbols Rounded. Icons sit with a label unless the meaning is universal.</p>
+      <p class="bd-small" style="margin:0">Lucide line icons (24 px grid, 2 px stroke, round caps) plus brand marks from Simple Icons, in one set with our own names: <span class="tok">time</span>, not <span class="tok">clock</span>. Web and documents take the SVG or the sprite, React and Expo take <span class="tok">lucide-react</span> or <span class="tok">lucide-react-native</span> through <span class="tok">icons.ts</span>, SwiftUI takes the SF Symbol through <span class="tok">BDIcon.swift</span>. Icons sit with a label unless the meaning is universal.</p>
     </div>
     <div class="panel" style="background:var(--ocean-800);color:var(--ocean-25);border-color:transparent">
       <h3 style="color:var(--white)">Node network</h3>
@@ -419,6 +432,32 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
       </ul>
       <ul class="rules dont" style="margin-top:var(--space-3)">
         <li>Stock photos, AI-generated people, robots, glowing brains.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="icon-head">
+    <h3 id="icon-count">The icon set</h3>
+    <input class="bd-input icon-search" type="search" placeholder="Search icons, e.g. invoice, test, time" aria-label="Search icons">
+  </div>
+  <div id="icon-groups" class="icon-groups"><p class="bd-small">The icon catalogue loads from <span class="tok">icons/catalog.js</span>.</p></div>
+  <div class="two" style="margin-top:var(--space-6)">
+    <div>
+      <h3>Rules</h3>
+      <ul class="rules">
+        <li>Take icons from this set only, by their Bösger name. Sizes: 16 inline in text, 20 in buttons and inputs, 24 default, 32 and more only for empty states.</li>
+        <li>Icons inherit the text colour (<span class="tok">currentColor</span>). Status icons take the status colour together with a word.</li>
+        <li>An icon button without visible text gets an <span class="tok">aria-label</span>; a decorative icon gets <span class="tok">aria-hidden="true"</span>.</li>
+        <li>Brand marks only link to that brand's own page. LinkedIn comes from <span class="tok">assets/images/linkedin.png</span>, it is not in Simple Icons.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Adding an icon</h3>
+      <ul class="rules">
+        <li>Add one line to <span class="tok">design/icons/icons.json</span>: Bösger name, the Lucide or Simple Icons source name, the SF Symbol, one line of use.</li>
+        <li>Run <span class="tok">node design/tools/build-icons.mjs</span>; CI runs it with <span class="tok">--check</span>.</li>
+        <li>One meaning, one icon: if a name already covers the meaning, reuse it.</li>
+        <li>Android apps: none native today. Expo apps use <span class="tok">lucide-react-native</span>, so Material Symbols are not part of the set.</li>
       </ul>
     </div>
   </div>
@@ -526,11 +565,12 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <tr><td>LinkedIn banner</td><td class="n">1584 × 396</td><td>Night</td><td>stage background, logo left</td></tr>
       <tr><td>Ghost feature image, OG card</td><td class="n">1200 × 630 at 2x</td><td>Night</td><td><span class="tok">social/blog-hero.html</span></td></tr>
       <tr><td>Blog figure in the article</td><td class="n">1200 × 675</td><td>Day</td><td><span class="tok">social/blog-figure.html</span></td></tr>
-      <tr><td>Website, product pages</td><td class="n">container 1120</td><td>Night hero, Day sections</td><td><span class="tok">web/starter.html</span></td></tr>
+      <tr><td>Website, product pages</td><td class="n">container 1120</td><td>Night, whole page</td><td><span class="tok">web/starter.html</span></td></tr>
       <tr><td>Slides</td><td class="n">16:9, 13.33 × 7.5 in</td><td>Night bookends, Day content</td><td><span class="tok">slides/boesger-slides.pptx</span></td></tr>
       <tr><td>Letters, offers, reports, invoices</td><td class="n">A4</td><td>Day</td><td><span class="tok">document/*.html</span>, <span class="tok">word/boesger-document.docx</span></td></tr>
       <tr><td>Email signature</td><td class="n">about 560 wide</td><td>Day, inline styles</td><td><span class="tok">email/signature.html</span></td></tr>
-      <tr><td>Favicons and app icons</td><td class="n">32, 180, 192, 512, SVG</td><td>Icon on Night or white</td><td><span class="tok">assets/images/brand-icon-*.png</span></td></tr>
+      <tr><td>Apps, tools, admin screens</td><td class="n">phone first</td><td>Day default, Night optional</td><td>tokens and <span class="tok">components.css</span></td></tr>
+      <tr><td>Favicons and app icons</td><td class="n">32, 180, 192, 512, SVG</td><td>Icon on Night or white</td><td><span class="tok">assets/logo/boesger-digital-icon*.svg</span></td></tr>
     </tbody>
   </table></div>
 </div></section>
@@ -556,17 +596,21 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <div class="file"><code>design/tokens/tokens.css · .ts · .swift</code><span>Generated, never edited.</span></div>
       <div class="file"><code>design/components/components.css</code><span>Web components, both themes.</span></div>
       <div class="file"><code>design/templates/</code><span>Starting points for every channel.</span></div>
-      <div class="file"><code>design/tools/</code><span>build-tokens, build-office, render.</span></div>
+      <div class="file"><code>design/icons/</code><span>Icon set: icons.json is the source; svg, sprite, icons.ts, BDIcon.swift are generated.</span></div>
+      <div class="file"><code>assets/logo/</code><span>Logo and icon as SVG in four colourways.</span></div>
+      <div class="file"><code>design/tools/</code><span>build-tokens, build-icons, build-office, render.</span></div>
     </div>
     <div>
       <pre class="bd-codeblock" data-theme="night"><span class="tok-c"># after any token change</span>
 node design/tools/build-tokens.mjs        <span class="tok-c"># writes css, ts, swift, json</span>
 node design/tools/build-tokens.mjs --check <span class="tok-c"># CI: stale or contrast fail = exit 1 (design-check workflow)</span>
 npx @google/design.md lint design/DESIGN.md
+node design/tools/build-icons.mjs         <span class="tok-c"># after editing icons/icons.json</span>
 node design/tools/render.mjs              <span class="tok-c"># previews, overflow check</span></pre>
       <ul class="rules" style="margin-top:var(--space-4)">
         <li>Use role tokens (<span class="tok">--color-accent</span>), never hex, never primitives in product UI.</li>
-        <li>Pick the theme by channel from the table above before writing markup.</li>
+        <li>Pick the theme by channel from the table above before writing markup: websites Night, apps and tools Day.</li>
+        <li>Take icons from the set by their Bösger name, logos from <span class="tok">assets/logo/</span>.</li>
         <li>Render and look at the result before calling a visual task done.</li>
       </ul>
     </div>
@@ -606,14 +650,20 @@ node design/tools/render.mjs              <span class="tok-c"># previews, overfl
 </div></section>
 
 <section class="band" id="decisions"><div class="wrap">
-  <div class="sec-head"><div><span class="num">18</span><h2>Open decisions for this review</h2></div><p>Everything above is a proposal until you approve it. These points need your call.</p></div>
+  <div class="sec-head"><div><span class="num">18</span><h2>Decisions</h2></div><p>What was decided in the review of version 0.1, and what is still open.</p></div>
+  <h3>Decided (2026-12-06)</h3>
   <ol class="decisions">
-    <li><div><b>Day theme.</b> The light palette is new, derived from your Daylight proposal and the app tokens. Approve it as the theme for documents, slide content and apps?</div></li>
+    <li><div><b>Themes.</b> Day is the default for apps, tools and everything built to work in. Night is the default for all websites.</div></li>
+    <li><div><b>Blog figures.</b> New posts use <span class="tok">social/blog-hero.html</span> and <span class="tok">blog-figure.html</span> from the next post on. Published posts keep their images.</div></li>
+    <li><div><b>Logo files.</b> The logo is vectorised to SVG in four colourways, with a proper on-dark version. The website header uses it without a filter.</div></li>
+    <li><div><b>Home of the guide.</b> boesger.com/design, linked from boesger.com/colors.</div></li>
+    <li><div><b>Icons.</b> One curated set of 134 icons with Bösger names, generated for web, React, Expo and SwiftUI. Material Symbols dropped.</div></li>
+  </ol>
+  <h3 style="margin-top:var(--space-6)">Still open</h3>
+  <ol class="decisions">
     <li><div><b>Slides.</b> Night covers and section slides, Day content slides. Or all Night like the website?</div></li>
-    <li><div><b>Invoices.</b> Move the time-reports invoice from Inter and the old Midnight colours to Geist and Day tokens (target look in the template), as a follow-up PR?</div></li>
-    <li><div><b>Blog figures.</b> The blog figures use their own dark-teal style and Arial. Switch to these templates after the December series is out?</div></li>
-    <li><div><b>Logo files.</b> Vectorise the logo to SVG and make a proper on-dark version, so the website can drop its brightness filter?</div></li>
-    <li><div><b>Home of the guide.</b> Publish at boesger.com/design, link it from boesger.com/colors, and install the <span class="tok">boesger-design</span> skill for all agents?</div></li>
+    <li><div><b>Invoices.</b> The time-reports invoice already uses the logo and the cyan family, but still Inter, the old Midnight colours (#001222 text, #336D91 labels, a bright cyan #6BDFF1 table header) and its own layout. Move it to Geist, Day tokens and the template layout as a follow-up PR?</div></li>
+    <li><div><b>Agent skill.</b> Install the <span class="tok">boesger-design</span> skill for all agents, so every new UI starts from this guide?</div></li>
   </ol>
 </div></section>
 
@@ -677,6 +727,26 @@ node design/tools/render.mjs              <span class="tok-c"># previews, overfl
   const radius = [['xs', 6], ['sm', 10], ['md', 20], ['lg', 26], ['xl', 34], ['pill', 999]];
   document.getElementById('radius-scale').innerHTML = radius.map(([k, v]) =>
     `<div style="border-radius:var(--radius-${k})${v === 999 ? ';place-items:center' : ''}">${k}<br>${v === 999 ? 'full' : v + ' px'}</div>`).join('');
+
+
+  const groupsHost = document.getElementById('icon-groups');
+  const lib = window.BD_ICONS;
+  if (lib) {
+    const total = lib.groups.reduce((n, g) => n + g.icons.length, 0);
+    document.getElementById('icon-count').textContent = `The icon set: ${total} icons`;
+    const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const render = (q) => {
+      const term = q.trim().toLowerCase();
+      groupsHost.innerHTML = lib.groups.map((g) => {
+        const hits = g.icons.filter((i) => !term || [i.name, i.sourceName, i.sf, i.use, g.label].join(' ').toLowerCase().includes(term));
+        if (!hits.length) return '';
+        return `<h4>${esc(g.label)}</h4><div class="icon-grid">${hits.map((i) =>
+          `<div class="icon-cell" title="${esc(i.use)}">${i.svg.replace('<svg ', '<svg aria-hidden="true" ')}<b>${esc(i.name)}</b><small>${esc(i.source === 'lucide' ? i.sourceName : 'brand')}${i.sf ? ' · ' + esc(i.sf) : ''}</small></div>`).join('')}</div>`;
+      }).join('') || '<p class="bd-small">No icon matches. Add one through icons.json.</p>';
+    };
+    render('');
+    document.querySelector('.icon-search').addEventListener('input', (e) => render(e.target.value));
+  }
 
   const tpl = document.getElementById('specimen');
   document.querySelectorAll('[data-specimen]').forEach((host) => host.appendChild(tpl.content.cloneNode(true)));

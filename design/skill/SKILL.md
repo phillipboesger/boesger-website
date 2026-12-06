@@ -11,12 +11,13 @@ Not for avasis work: avasis uses its Frontify guide (`avasis-styleguide`). Own-b
 
 ## Steps
 
-1. Pick the theme from the channel table in DESIGN.md (Night: stage, social, slide covers; Day: documents, slide content, apps).
+1. Pick the theme from the channel table in DESIGN.md (Night: every website, social, slide covers; Day: every app and tool, documents, slide content).
 2. Start from a template in `design/templates/` instead of a blank file. Copy it into the target repo or folder.
 3. Use role tokens only: `tokens.css` (`--color-accent`), `tokens.ts`, `BDTokens.swift`, or `tokens.flat.json` for scripts. Never hex in product code.
 4. Web: link `fonts.css`, `tokens.css`, `components.css` and set `data-theme` on the root or section. Use the `.bd-*` classes.
-5. Text: English public, German for German clients, sentence case, no em dashes, no apostrophes in Phillip's own texts.
-6. Render and look before calling it done: `node design/tools/render.mjs <file>` (templates with `<meta name="bd:size">`, overflow check) or a screenshot at 400px and 1280px.
+5. Icons from `design/icons/` by their Bösger name (`icons.ts` for React/Expo, `BDIcon.swift` for SwiftUI, `svg/` or `sprite.svg` for HTML); logos from `assets/logo/` (`-on-dark` on Night). A missing icon: one line in `icons/icons.json`, then `node design/tools/build-icons.mjs`.
+6. Text: English public, German for German clients, sentence case, no em dashes, no apostrophes in Phillip's own texts.
+7. Render and look before calling it done: `node design/tools/render.mjs <file>` (templates with `<meta name="bd:size">`, overflow check) or a screenshot at 400px and 1280px.
 
 ## Changing the system
 

@@ -3,8 +3,9 @@ version: alpha
 name: Bösger Digital
 description: >-
   Ocean Bright in two themes. Night (deep ocean, white text, cyan accent) is the
-  brand stage for websites, social graphics and slide covers. Day (white pages,
-  navy ink, deep cyan accent) is for documents, invoices, slide content and apps.
+  default for all websites, social graphics and slide covers. Day (white pages,
+  navy ink, deep cyan accent) is the default for apps and tools, documents,
+  invoices and slide content.
   Geist and Geist Mono, soft round shapes, one primary action per view.
   Guide version 0.1 (draft, 2026-12-06). Source of truth: design/tokens/tokens.json.
 colors:
@@ -301,8 +302,8 @@ Pick the theme by channel before writing anything:
 
 | Channel | Theme |
 |---|---|
-| Website hero, product pages, LinkedIn post and link image, blog hero (also used as the OG card), slide covers and section slides, LinkedIn banner | Night |
-| Website content sections, blog figures inside articles, documents (letter, offer, invoice), slide content, email signature, apps, admin screens | Day |
+| Websites and product sites (whole page, the default for every site), LinkedIn post and link image, blog hero (also used as the OG card), slide covers and section slides, LinkedIn banner | Night |
+| Apps, tools and admin screens (the default for every development; a Night mode is optional), blog figures inside articles, documents (letter, offer, invoice), slide content, email signature | Day |
 
 In HTML set `data-theme="night"` or `data-theme="day"` on the root or on a section.
 Themes nest: a Day section inside a Night page works.
@@ -402,9 +403,15 @@ Soft and round, never sharp.
 - 20px (`rounded.md`): cards, dialogs, empty states.
 - 10px (`rounded.sm`): inputs, banners, tables, code blocks, screenshots.
 - 6px (`rounded.xs`): skeletons, small inner elements. 26px and 34px for large sheets and hero panels.
-- **Icons:** Lucide on the web and in documents (24px grid, 2px stroke, round caps and joins),
-  SF Symbols on iOS, Material Symbols Rounded on Android. Icons sit next to a label unless the
-  meaning is universal (close, search, back).
+- **Icons:** only the curated set in `design/icons/` (134 icons, Lucide line icons plus brand
+  marks from Simple Icons), always by its Bösger name (`time`, `invoice`, `work-item`), never by
+  the library name. Web and documents: `icons/svg/<name>.svg` or `<use href="sprite.svg#bd-<name>">`
+  with class `bd-icon`. React and Expo: the `lucide-react` / `lucide-react-native` component from
+  `icons.ts`. SwiftUI: `Image(systemName: BDIcon.<name>.symbol)`. Sizes 16 inline, 20 in buttons
+  and inputs, 24 default, 32 for empty states; colour is `currentColor`. Icons sit next to a label
+  unless the meaning is universal (close, search, back); icon-only buttons get an `aria-label`.
+  A missing icon is added as one line in `icons/icons.json`, then `node design/tools/build-icons.mjs`.
+  No Material Symbols: there are no native Android apps, Expo apps use lucide-react-native.
 - **Motif:** the node network (thin cyan lines and dots at half opacity) in a corner of Night
   canvases, never behind text. No other illustration style.
 - **Imagery:** real photos of Phillip, real product screenshots with a radius and a soft shadow.
@@ -457,13 +464,14 @@ Interaction patterns (from Kairos and Werkbuch):
 ## Do's and Don'ts
 
 - Do use role tokens (`var(--color-accent)`, `color.day.accent`, `BD.Day.accent`); don't write hex or primitives in product UI.
-- Do pick Night or Day from the channel table before writing markup.
+- Do pick Night or Day from the channel table before writing markup: websites Night, apps and tools Day.
+- Do take icons from `design/icons/` by their Bösger name; don't import other icon sets.
 - Do keep one filled primary button per view; don't style destructive actions as primary.
 - Do use #0A6EA6 for accents on white; don't put #62D6FF text or fills on white.
 - Do use amber only as one highlight on Night; don't use it for warnings.
 - Do add an icon and a word to every status colour.
-- Do use the logo files in `assets/images/` unchanged; don't recolour, filter, stretch, outline or rebuild the wordmark in Geist.
-- Do keep the logo's clear space (half the icon height) and minimum size (120px wide on screen, 30mm in print, icon 16px).
+- Do use the SVG logo files in `assets/logo/` unchanged: `boesger-digital-logo.svg` on white and Day, `-on-dark.svg` on Night, `-white.svg` and `-black.svg` for one-colour use (same for `-icon`). Set the height, never the width; don't recolour, filter, stretch, outline or rebuild the wordmark in Geist.
+- Do keep the logo's clear space (half the icon height) and minimum size (wordmark 28px tall on screen, the website header uses 29px; 30mm wide in print; icon 16px). PNG logos in `assets/images/` only where SVG is unreliable: email signature, Office files, app stores.
 - Do write English for public channels and German for German clients and the German apps (du in apps, Sie in formal documents unless the client uses du).
 - Do write sentence case and concrete numbers ("35 s instead of 54 s"); don't use superlatives or "revolutionary", "unlock", "seamless", "leverage".
 - Don't use em dashes. In Phillip's own texts don't use apostrophes: write the full form and rephrase possessives.
