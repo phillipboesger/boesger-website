@@ -33,7 +33,7 @@ const files = explicit
 
 await mkdir(PREVIEWS, { recursive: true });
 let failed = false;
-const browser = await chromium.launch({ executablePath: '/usr/bin/chromium' });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' });
 const context = await browser.newContext({ deviceScaleFactor: 2 });
 
 try {
