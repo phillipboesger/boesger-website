@@ -18,6 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install design tools
+        run: npm ci --prefix design/tools
+      - name: Icon set current
+        run: node design/tools/build-icons.mjs --check
       - name: Tokens current and contrast pairs pass AA
         run: node design/tools/build-tokens.mjs --check
       - name: DESIGN.md lint
