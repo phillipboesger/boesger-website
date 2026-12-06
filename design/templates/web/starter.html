@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bd:size" content="1280x1600">
+  <title>Product name · Bösger Digital</title>
+  <meta name="description" content="One sentence that says what this is and who it helps.">
+  <meta property="og:image" content="/assets/images/og-card.png">
+  <link rel="icon" href="/assets/images/brand-icon-cyan.png">
+  <link rel="stylesheet" href="../../components/fonts.css">
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../components/components.css">
+  <style>
+    /* Page-specific layout only. Colours, type, radius and spacing come from tokens. */
+    body { margin: 0; }
+    .site-header { position: sticky; top: 0; z-index: 10; padding: var(--space-3) 0; }
+    .site-header .bd-container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 6px 6px 6px var(--space-4); border-radius: var(--radius-pill); background: var(--color-surface-glass); border: 1px solid var(--color-border-subtle); backdrop-filter: blur(14px); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-text); text-decoration: none; font: 700 15px/1 var(--font-sans); letter-spacing: -0.01em; }
+    .brand img { width: 28px; height: 28px; }
+    .hero { padding: clamp(64px, 12vw, 140px) 0 clamp(56px, 9vw, 112px); }
+    .hero .bd-stack { gap: var(--space-5); max-width: 760px; }
+    .hero .bd-display span { color: var(--color-accent); }
+    .proof { display: flex; flex-wrap: wrap; gap: var(--space-6); margin-top: var(--space-6); }
+    .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--color-accent-tint); color: var(--color-accent); margin-bottom: var(--space-4); }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .cta { border-radius: var(--radius-xl); padding: clamp(32px, 6vw, 64px); display: grid; gap: var(--space-4); justify-items: start; }
+    footer { padding: var(--space-7) 0; border-top: 1px solid var(--color-border-subtle); }
+    footer .bd-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
+    @media (max-width: 640px) { .site-header nav { display: none; } }
+  </style>
+</head>
+<body class="bd bd-stage">
+  <header class="site-header">
+    <div class="bd-container">
+      <a class="brand" href="/"><img src="../../../assets/images/brand-icon-cyan.png" alt=""> Product name</a>
+      <nav class="bd-nav" aria-label="Main">
+        <a class="bd-nav__pill" href="#features" aria-current="page">Features</a>
+        <a class="bd-nav__pill" href="#docs">Docs</a>
+      </nav>
+      <a class="bd-btn bd-btn--primary bd-btn--sm" href="#start">Get started</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="bd-container bd-stack">
+        <p class="bd-eyebrow">Polarion · AI</p>
+        <h1 class="bd-display">More AI, <span>less manual work.</span></h1>
+        <p class="bd-lead">One or two sentences about the outcome for the reader. Concrete, calm, no superlatives.</p>
+        <div class="bd-actions">
+          <a class="bd-btn bd-btn--primary bd-btn--stage bd-btn--lg" href="#start">Start free</a>
+          <a class="bd-btn bd-btn--secondary bd-btn--lg" href="#docs">Read the docs</a>
+        </div>
+        <div class="proof">
+          <div class="bd-stat"><span class="bd-stat__value">35 s</span><span class="bd-stat__label">instead of 54 s per task</span></div>
+          <div class="bd-stat"><span class="bd-stat__value">8+</span><span class="bd-stat__label">years of Polarion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="bd-section" data-theme="day" style="background: var(--color-bg)">
+      <div class="bd-container bd-stack" style="gap: var(--space-6)">
+        <div class="bd-stack" style="gap: var(--space-3)">
+          <p class="bd-eyebrow">What it does</p>
+          <h2 class="bd-h2">Three things, done well</h2>
+        </div>
+        <div class="bd-grid">
+          <article class="bd-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg></div>
+            <h3 class="bd-h3">Feature one</h3>
+            <p class="bd-small bd-muted">A short sentence about what the reader gains.</p>
+          </article>
+          <article class="bd-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3 class="bd-h3">Feature two</h3>
+            <p class="bd-small bd-muted">A short sentence about what the reader gains.</p>
+          </article>
+          <article class="bd-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+            <h3 class="bd-h3">Feature three</h3>
+            <p class="bd-small bd-muted">A short sentence about what the reader gains.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="bd-section">
+      <div class="bd-container">
+        <div class="cta bd-card bd-card--glass">
+          <p class="bd-eyebrow">Next step</p>
+          <h2 class="bd-h2">Talk about your team</h2>
+          <p class="bd-lead">30 minutes, no slides. We look at one real workflow together.</p>
+          <a class="bd-btn bd-btn--primary bd-btn--stage" href="mailto:hello@example.com">Book a call</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="bd-container">
+      <span class="bd-caption">Built by Bösger Digital</span>
+      <span class="bd-caption"><a class="bd-link" href="https://boesger.com/imprint">Imprint</a> · <a class="bd-link" href="https://boesger.com/privacy">Privacy</a></span>
+    </div>
+  </footer>
+</body>
+</html>

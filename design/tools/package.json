@@ -1,0 +1,17 @@
+{
+  "name": "boesger-design-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build scripts for the Bösger Digital design guide: tokens, office templates, renders.",
+  "scripts": {
+    "tokens": "node build-tokens.mjs",
+    "check": "node build-tokens.mjs --check",
+    "office": "node build-office.mjs",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "docx": "9.5.1",
+    "playwright-core": "1.56.1",
+    "pptxgenjs": "4.0.1"
+  }
+}

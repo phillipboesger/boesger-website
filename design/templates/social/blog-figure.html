@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="bd:size" content="1200x675">
+  <title>Blog figure 1200x675</title>
+  <!-- In-article figure (comparison, numbers, a flow). Day canvas so it sits calmly in the text.
+       One message per figure, the number or the difference is the hero, labels in sentence case. -->
+  <link rel="stylesheet" href="../../components/fonts.css">
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="social.css">
+  <style>
+    .canvas { width: 1200px; height: 675px; padding: 60px 72px 44px; }
+    .content { gap: 14px; }
+    h1 { font-size: 44px; letter-spacing: -0.03em; line-height: 1.1; }
+    .eyebrow { --eyebrow-size: 16px; }
+    .bars { display: grid; gap: 26px; margin-top: 48px; }
+    .row { display: grid; grid-template-columns: 220px 1fr 120px; align-items: center; gap: 20px; font-size: 22px; color: var(--color-text-body); }
+    .track { height: 44px; border-radius: 12px; background: var(--color-bg-section); overflow: hidden; }
+    .fill { height: 100%; border-radius: 12px; background: var(--ocean-300); }
+    .fill--accent { background: var(--color-accent); }
+    .val { font: 700 30px/1 var(--font-sans); color: var(--color-text); text-align: right; font-variant-numeric: tabular-nums; }
+    .foot { color: var(--color-text-muted); font-size: 16px; }
+    .logo { --logo-h: 34px; }
+  </style>
+</head>
+<body>
+  <div class="canvas canvas--day">
+    <div class="content">
+      <p class="eyebrow">Timing · same task, 10 runs</p>
+      <h1>Code Mode answers a third faster</h1>
+      <div class="bars">
+        <div class="row"><span>Classic tools</span><div class="track"><div class="fill" style="width: 100%"></div></div><span class="val">54 s</span></div>
+        <div class="row"><span>Code Mode</span><div class="track"><div class="fill fill--accent" style="width: 65%"></div></div><span class="val">35 s</span></div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>Median of 10 runs, polarion-mcp 1.9.0</span>
+      <img class="logo" src="../../../assets/images/boesger-digital-wordmark.png" alt="Bösger Digital">
+    </div>
+  </div>
+</body>
+</html>
