@@ -293,7 +293,7 @@ the rules do not cover:
 
 1. **Calm over loud.** Soft shapes, quiet motion, one accent colour per view.
 2. **One main action.** At most one filled primary button per view.
-3. **Readable first.** WCAG 2.2 AA everywhere, checked by script.
+3. **Readable first.** WCAG 2.2 AA for every token pair the components use, checked by script.
 4. **Two themes, one brand.** Night is the stage, Day is the workplace.
 5. **Tokens, not taste.** No hex values in product code; use the role tokens.
 
@@ -339,7 +339,9 @@ Rough ratio on Night: ocean 68%, white text 20%, cyan 9%, amber 3% or less.
 On Day: white and pale 76%, ink 18%, deep cyan 6%.
 
 `node design/tools/build-tokens.mjs --check` fails when any listed text pair drops below
-4.5:1 or a focus or border pair below 3:1 (44 pairs, all pass today).
+4.5:1 or a focus or control-outline pair below 3:1 (59 pairs: text on page, surface and
+tint fills, outlines, focus; all pass today). A component that puts text on a new
+background token adds that pair to `pairs` in the build script.
 
 ## Typography
 

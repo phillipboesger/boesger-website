@@ -74,8 +74,13 @@ const pairs = [
   ['link', 'bg', 4.5], ['link', 'surface', 4.5], ['on-accent', 'accent', 4.5], ['on-accent', 'accent-hover', 4.5],
   ['on-warm', 'warm', 4.5], ['success', 'bg', 4.5], ['success', 'surface', 4.5], ['warning', 'bg', 4.5], ['warning', 'surface', 4.5],
   ['danger', 'bg', 4.5], ['danger', 'surface', 4.5], ['focus', 'bg', 3], ['focus', 'surface', 3],
+  // Control outlines (inputs, switch track, secondary button) are UI parts: 3:1 (WCAG 1.4.11).
+  ['border-strong', 'bg', 3], ['border-strong', 'surface', 3],
+  // Text on tint fills (tag, badge, banner, active tab, selected chip and nav pill).
+  ['link', 'accent-tint', 4.5], ['accent', 'accent-tint', 4.5], ['text', 'accent-tint', 4.5],
+  ['text-body', 'accent-tint', 4.5], ['text-muted', 'accent-tint', 4.5],
 ];
-const dayOnly = [['border-strong', 'surface', 3], ['border-strong', 'bg', 3], ['success', 'success-tint', 4.5], ['warning', 'warning-tint', 4.5], ['danger', 'danger-tint', 4.5], ['accent', 'accent-tint', 4.5]];
+const dayOnly = [['success', 'success-tint', 4.5], ['warning', 'warning-tint', 4.5], ['danger', 'danger-tint', 4.5]];
 const failures = [];
 const report = [];
 // Colour consistency: components (used by nothing now, kept for design tools) must agree with hex.
@@ -212,6 +217,12 @@ for (const [rel, content] of Object.entries(outputs)) {
     if (args.has('--check')) stale.push(rel);
     else fs.writeFileSync(file, content);
   }
+}
+
+// The docs state the pair count; keep it in step with the gate.
+for (const [rel, re] of [['index.html', /(\d+) of (\d+) pairs pass AA/], ['DESIGN.md', /\((\d+) pairs:/]]) {
+  const m = fs.readFileSync(path.join(root, rel), 'utf8').match(re);
+  if (!m || m.slice(1).some((n) => +n !== report.length)) stale.push(`${rel} (pair count, expected ${report.length})`);
 }
 
 console.log(`contrast: ${report.length - failures.length}/${report.length} pairs pass`);

@@ -52,7 +52,7 @@ enum BD {
         static let linkHover = Color(hex: 0xA8ECFF)
         static let borderSubtle = Color(red: 0.745, green: 0.949, blue: 1.000).opacity(0.08)
         static let border = Color(red: 0.627, green: 0.910, blue: 1.000).opacity(0.13)
-        static let borderStrong = Color(red: 0.627, green: 0.910, blue: 1.000).opacity(0.34)
+        static let borderStrong = Color(red: 0.627, green: 0.910, blue: 1.000).opacity(0.6)
         static let focus = Color(hex: 0x62D6FF)
         static let warm = Color(hex: 0xFFC266)
         static let onWarm = Color(hex: 0x0F3358)

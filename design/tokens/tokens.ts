@@ -20,7 +20,7 @@ export const color = {
     linkHover: '#A8ECFF',
     borderSubtle: 'rgba(190, 242, 255, 0.08)',
     border: 'rgba(160, 232, 255, 0.13)',
-    borderStrong: 'rgba(160, 232, 255, 0.34)',
+    borderStrong: 'rgba(160, 232, 255, 0.6)',
     focus: '#62D6FF',
     warm: '#FFC266',
     onWarm: '#0F3358',

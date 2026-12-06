@@ -161,7 +161,7 @@
 }
 .bd-textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
 .bd-input::placeholder,
-.bd-textarea::placeholder { color: var(--color-text-muted); opacity: 0.8; }
+.bd-textarea::placeholder { color: var(--color-text-muted); opacity: 1; }
 .bd-input:hover,
 .bd-select:hover,
 .bd-textarea:hover { border-color: var(--color-accent); }

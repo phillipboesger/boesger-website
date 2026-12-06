@@ -185,7 +185,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
         <div><span>Date</span><strong>6 December 2026</strong></div>
         <div><span>Owner</span><strong>Phillip Bösger</strong></div>
         <div><span>Source of truth</span><strong>design/tokens/tokens.json</strong></div>
-        <div><span>Contrast check</span><strong id="contrast-sum">44 of 44 pairs pass AA</strong></div>
+        <div><span>Contrast check</span><strong id="contrast-sum">59 of 59 pairs pass AA</strong></div>
       </div>
     </div>
     <div class="montage" aria-label="Rendered templates">
@@ -212,7 +212,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   <div class="principles">
     <div class="principle"><b>Calm over loud</b><span>Soft shapes, quiet motion, one accent. Trust comes from things that do not shout.</span></div>
     <div class="principle"><b>One main action</b><span>Every view has at most one filled primary button. Everything else is secondary or ghost.</span></div>
-    <div class="principle"><b>Readable first</b><span>WCAG 2.2 AA everywhere, checked by script. Large hit areas, small visuals.</span></div>
+    <div class="principle"><b>Readable first</b><span>WCAG 2.2 AA for every colour pair the components use, checked by script. Large hit areas, small visuals.</span></div>
     <div class="principle"><b>Two themes, one brand</b><span>Night is the stage, Day is the workplace. Same tokens, same shapes, same voice.</span></div>
     <div class="principle"><b>Tokens, not taste</b><span>No hex values in product code. Change the token, rebuild, and everything follows.</span></div>
   </div>
@@ -576,7 +576,7 @@ node design/tools/render.mjs              <span class="tok-c"># previews, overfl
 <section class="band" id="a11y"><div class="wrap">
   <div class="sec-head"><div><span class="num">16</span><h2>Accessibility checklist</h2></div><p>WCAG 2.2 AA is the floor. Run through this before any release.</p></div>
   <div class="three">
-    <ul class="rules"><li>Text 4.5:1, large text and UI parts 3:1. The token build enforces the pairs.</li><li>Focus ring visible on every control, 2 px in the focus colour.</li><li>Colour is never the only signal.</li></ul>
+    <ul class="rules"><li>Text 4.5:1, large text and UI parts (control outlines, focus) 3:1. The token build enforces every pair the components use.</li><li>Focus ring visible on every control, 2 px in the focus colour.</li><li>Colour is never the only signal.</li></ul>
     <ul class="rules"><li>Targets 44 px, 56 px for gloves.</li><li>Works at 200% zoom and 320 px width without sideways scrolling.</li><li>Reduced motion stops all animation.</li></ul>
     <ul class="rules"><li>Every image has alt text or is marked decorative.</li><li>Forms: labels linked, errors announced, no time limits.</li><li>PDFs: real text, set language, logical reading order.</li></ul>
   </div>
