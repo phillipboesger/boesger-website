@@ -1,5 +1,5 @@
 ---
-version: alpha
+version: alpha  # format version of the DESIGN.md spec, not of this guide (guide 1.0)
 name: Bösger Digital
 description: >-
   Ocean Bright in two themes. Night (deep ocean, white text, cyan accent) is the
@@ -7,7 +7,7 @@ description: >-
   navy ink, deep cyan accent) is the default for apps and tools, documents,
   invoices and slide content.
   Geist and Geist Mono, soft round shapes, one primary action per view.
-  Guide version 0.1 (draft, 2026-12-06). Source of truth: design/tokens/tokens.json.
+  Guide version 1.0 (2026-12-06). Source of truth: design/tokens/tokens.json.
 colors:
   primary: "#62D6FF"
   on-primary: "#0F3358"
@@ -284,7 +284,30 @@ Files an agent uses:
 | SwiftUI | `design/tokens/BDTokens.swift` |
 | Scripts, Office, raw values | `design/tokens/tokens.flat.json` |
 | Starting points | `design/templates/` (web, social, document, email, slides, word) |
-| Build and check | `design/tools/build-tokens.mjs`, `render.mjs`, `build-office.mjs` |
+| Icons | `design/icons/` (`icons.ts`, `BDIcon.swift`, `svg/`, `sprite.svg`), source list `icons/icons.json` |
+| Logos and fonts | `assets/logo/*.svg`, `assets/fonts/` (Geist, Geist Mono) |
+| Build and check | `design/tools/build-tokens.mjs`, `build-icons.mjs`, `render.mjs`, `build-office.mjs`, `vendor.mjs` |
+
+Tools need `npm ci --prefix design/tools` once. `render.mjs` uses playwright-core with the
+Chromium at `CHROMIUM_PATH` (default `/usr/bin/chromium`).
+
+### Using it in another repo
+
+The website repo `phillipboesger/boesger-website` (branch `main`) is the only source; never
+edit a copy.
+
+1. From a checkout of that repo run `node design/tools/vendor.mjs <target-repo>/brand`. It writes
+   a flat copy: `tokens.css`, `components.css`, `fonts.css`, `fonts/`, `logo/`, `icons/`, `tokens.ts`,
+   `BDTokens.swift`, `tokens.flat.json`, plus `VENDORED.md` with the source commit. Commit the copy
+   in the target repo; re-run the command to update it.
+2. HTML: link `brand/fonts.css`, `brand/tokens.css`, `brand/components.css` in that order and put
+   `class="bd"` on `<body>` (the base text styles of `components.css` hang on `.bd`).
+3. A template copied from `design/templates/` links `../../components/`, `../../tokens/` and
+   `../../../assets/logo/`: point those links at `brand/`, `brand/` and `brand/logo/`.
+4. Expo and React Native import `brand/tokens.ts` and `brand/icons/icons.ts`. SwiftUI targets add
+   `brand/BDTokens.swift` and `brand/icons/BDIcon.swift`.
+
+Inside the website repo, link the files in place.
 
 ## Overview
 
@@ -306,7 +329,9 @@ Pick the theme by channel before writing anything:
 | Apps, tools and admin screens (the default for every development; a Night mode is optional), blog figures inside articles, documents (letter, offer, invoice), slide content, email signature | Day |
 
 In HTML set `data-theme="night"` or `data-theme="day"` on the root or on a section.
-Themes nest: a Day section inside a Night page works.
+Themes nest: a Day section inside a Night page works. A root without `data-theme` renders Night,
+so every app and tool sets `data-theme="day"` on `<html>`. Native apps use `color.day` (TS) or
+`BD.Day` (Swift) unless the user switches to Night.
 
 Brand architecture:
 
@@ -348,7 +373,10 @@ background token adds that pair to `pairs` in the build script.
 
 Geist for all text, Geist Mono for labels, code, numbers in specs and token names.
 Both are OFL and self-hosted (`assets/fonts/`). Native apps use the system font
-(`--font-app`) so Dynamic Type works. Office files name Geist with Arial as fallback.
+(`--font-app`) so Dynamic Type works: take sizes and weights from `type` in `tokens.ts`
+(React Native) or `BD.Text` in `BDTokens.swift` (SwiftUI text styles). For mono roles in
+React Native set `fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace' })`.
+Office files name Geist with Arial as fallback.
 
 - **Headlines:** Geist 800 (display, large) or 700 (medium, small), tight negative tracking,
   sentence case, at most two lines. At most one phrase in the accent colour
@@ -361,15 +389,15 @@ Both are OFL and self-hosted (`assets/fonts/`). Native apps use the system font
 
 Sizes per medium:
 
-| Role | Web px | Documents pt | Slides pt |
-|---|---|---|---|
-| Display | 64 | none | 44 to 54 |
-| Title, H1 | 40 | 22 to 24 | 28 to 40 |
-| H2 | 30 | 14 to 16 | 24 |
-| H3 | 20 | 10.5 to 12.5 | 20 |
-| Body | 16 | 10 | 18 to 20 |
-| Small, table | 14 | 8 to 9 | 14 |
-| Label | 12 | 7.5 to 8 | 11 to 12 |
+| Role | Web px | Apps pt (Dynamic Type default) | Documents pt | Slides pt |
+|---|---|---|---|---|
+| Display | 64 | 34 (largeTitle) | none | 44 to 54 |
+| Title, H1 | 40 | 28 (title) | 22 to 24 | 28 to 40 |
+| H2 | 30 | 22 (title2) | 14 to 16 | 24 |
+| H3 | 20 | 20 (title3) | 10.5 to 12.5 | 20 |
+| Body | 16 | 17 (body) | 10 | 18 to 20 |
+| Small, table | 14 | 15 (subheadline) | 8 to 9 | 14 |
+| Label | 12 | 12 (caption) | 7.5 to 8 | 11 to 12 |
 
 ## Layout
 
@@ -381,10 +409,45 @@ steps 1 to 4, between components 5 and 6, between sections 7 to 9.
   inside their own wrapper (`.bd-table-wrap`).
 - **A4 documents:** margins 18mm top, 20mm left, right and bottom. Logo top left, 42mm wide.
   DIN 5008 address field for window envelopes. Three-column legal footer.
-- **Slides:** 16:9 (13.33 x 7.5 in), 0.6in margins. Night for title, section and closing
-  slides; Day for content slides. Use the masters in `templates/slides/boesger-slides.pptx`.
+- **Slides:** 16:9 (13.33 x 7.5 in), 0.6in margins, built only from the eight masters in
+  `templates/slides/boesger-slides.pptx`. Night for the slides that open, divide and close a
+  talk, Day for everything people read:
+
+  | Master | Theme | Use |
+  |---|---|---|
+  | `BD_TITLE` | Night | cover |
+  | `BD_SECTION` | Night | section divider |
+  | `BD_CONTENT` | Day | headline plus bullets or one diagram |
+  | `BD_TWO_COL` | Day | comparison, before and after |
+  | `BD_QUOTE` | Night | one quote or one key number |
+  | `BD_IMAGE` | Day | screenshot or photo with a caption |
+  | `BD_CLOSING` | Night | thank you, contact |
+  | `BD_BLANK` | Day | anything else |
+
+  To fill a deck, open the pptx with python-pptx, delete the sample slides, add slides from
+  `prs.slide_layouts` by the master name and fill their placeholders. At most one idea and
+  six bullets per content slide; render one slide per master and look at it before handing over.
 - **Social canvases:** keep text in the middle 80%; the logo sits bottom left, the handle bottom right.
 - Group with space first, borders second. Align to shared edges.
+
+Canvas sizes and templates (CSS pixels, `render.mjs` exports at 2x; set the size with
+`<meta name="bd:size" content="1080x1350">` or `A4`):
+
+| Channel | Size | Theme | Start from |
+|---|---|---|---|
+| LinkedIn feed post | 1080 x 1350 | Night | `templates/social/linkedin-portrait.html` |
+| LinkedIn link preview | 1200 x 627 | Night | `templates/social/linkedin-link.html` |
+| LinkedIn carousel (PDF) | 1080 x 1350 per page | Night cover, Day pages | `linkedin-portrait.html` per page (`data-theme="day"` for inner pages); join the page PDFs into one file |
+| LinkedIn banner | 1584 x 396 | Night | `linkedin-link.html` with `bd:size` 1584x396; logo left, text in the right two thirds (the profile photo covers the lower left) |
+| Ghost feature image, OG card | 1200 x 630 | Night | `templates/social/blog-hero.html` |
+| Blog figure in an article | 1200 x 675 | Day | `templates/social/blog-figure.html` |
+| Website, product page | container 1120 | Night | `templates/web/starter.html` |
+| Letter, offer, report, invoice | A4 | Day | `templates/document/*.html`, `templates/word/boesger-document.docx` |
+| Email signature | about 560 wide | Day, inline styles | `templates/email/signature.html` |
+
+Photos of Phillip: `assets/images/about-image.webp` (4:5 portrait, the default) and
+`assets/images/off-duty.webp` (personal topics). Crop only, keep the face in the upper third;
+never retouch, cut out or generate a photo of him.
 
 ## Elevation & Depth
 
@@ -399,7 +462,7 @@ steps 1 to 4, between components 5 and 6, between sections 7 to 9.
 
 Soft and round, never sharp.
 
-- Pills (`rounded.full`): buttons, chips, tags, badges, segmented controls, nav, tab bars, toasts.
+- Pills (`rounded.full`, `radius.pill` in `tokens.ts` and Swift): buttons, chips, tags, badges, segmented controls, nav, tab bars, toasts.
 - 20px (`rounded.md`): cards, dialogs, empty states.
 - 10px (`rounded.sm`): inputs, banners, tables, code blocks, screenshots.
 - 6px (`rounded.xs`): skeletons, small inner elements. 26px and 34px for large sheets and hero panels.
@@ -412,6 +475,9 @@ Soft and round, never sharp.
   unless the meaning is universal (close, search, back); icon-only buttons get an `aria-label`.
   A missing icon is added as one line in `icons/icons.json`, then `node design/tools/build-icons.mjs`.
   No Material Symbols: there are no native Android apps, Expo apps use lucide-react-native.
+  Brand marks (`github`, `ghost`, `instagram`, `youtube`, `calendly`) have no Lucide or SF
+  Symbol: in apps render `icons/svg/<name>.svg` (react-native-svg `SvgXml`, or an Xcode asset
+  with template rendering).
 - **Motif:** the node network (thin cyan lines and dots at half opacity) in a corner of Night
   canvases, never behind text. No other illustration style.
 - **Imagery:** real photos of Phillip, real product screenshots with a radius and a soft shadow.
@@ -452,6 +518,23 @@ tokens. Markup examples live in `design/index.html` (section Components) and `de
 - **Layout helpers:** `.bd-container`, `.bd-section`, `.bd-stack`, `.bd-grid`, `.bd-stage`
   (Night background, only together with `data-theme="night"`), `.bd-accent-bar` (short accent rule under titles).
 
+Native apps (React Native, Expo, SwiftUI) rebuild these recipes with the platform controls:
+
+- **Screen:** background `bg`; content in grouped `surface` cards with `radius.md`, separated by
+  1px `borderSubtle` lines inset by `space.s4`. Side padding `space.s4`.
+- **Section header:** `type.label` in `textMuted`, uppercase, `space.s6` above, `space.s2` below.
+- **List or settings row:** min height `hit.min` (44, `hit.glove` 56 outdoors); padding
+  `space.s4` horizontal; leading icon 24 in `textMuted`; title `type.body` in `text`; value or
+  subtitle `type.small` in `textMuted`, right aligned; trailing `forward` icon 20 in `textMuted`
+  when the row opens a screen. The whole row is the hit area.
+- **Switch:** the platform switch; on track `accent`, off track `border`, thumb white. Label left
+  in `type.body`, the row is the hit area.
+- **Icon button:** 44 x 44 hit area, icon 24 in `text`, pressed background `accentTint` with
+  `radius.pill`; always an accessibility label (`accessibilityLabel` / `.accessibilityLabel`).
+- **Primary button:** full width at the bottom of a form, height 52, `radius.pill`, fill
+  `accent`, text `onAccent` in `type.body` weight 600. One per screen.
+- **Cards** in Day apps use a 1px `borderSubtle` border instead of a shadow.
+
 Interaction patterns (from Kairos and Werkbuch):
 
 - Undo instead of confirm. A confirm dialog only for actions that cannot be undone.
@@ -473,6 +556,8 @@ Interaction patterns (from Kairos and Werkbuch):
 - Do use the SVG logo files in `assets/logo/` unchanged: `boesger-digital-logo.svg` on white and Day, `-on-dark.svg` on Night, `-white.svg` and `-black.svg` for one-colour use (same for `-icon`). Set the height, never the width; don't recolour, filter, stretch, outline or rebuild the wordmark in Geist.
 - Do keep the logo's clear space (half the icon height) and minimum size (wordmark 28px tall on screen, the website header uses 29px; 30mm wide in print; icon 16px). PNG logos in `assets/images/` only where SVG is unreliable: email signature, Office files, app stores.
 - Do write English for public channels and German for German clients and the German apps (du in apps, Sie in formal documents unless the client uses du).
+- Do format German documents as German: `lang="de"`, labels like Angebot, Rechnung, Angebotsdatum, Leistungszeitraum, Gültig bis, Netto, USt. 19 %, Gesamtbetrag; amounts `1.824,00 €`; dates `30.11.2026` in tables and meta, `30. November 2026` in running text (`Intl` with `de-DE`). Copy the English template and translate every label.
+- Do take sender, VAT ID and bank details from `issuer` in `time-reports/customers.json` of the private repo `phillipboesger/business`; never invent them, never put real ones into this public repo. Write the finished file outside the repo: `node design/tools/render.mjs <file> --out <path>.pdf`.
 - Do write sentence case and concrete numbers ("35 s instead of 54 s"); don't use superlatives or "revolutionary", "unlock", "seamless", "leverage".
 - Don't use em dashes. In Phillip's own texts don't use apostrophes: write the full form and rephrase possessives.
 - Don't add slide-in animations, swipe hints, stock photos or AI-generated people.

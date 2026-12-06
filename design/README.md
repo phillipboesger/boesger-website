@@ -3,7 +3,7 @@
 One set of tokens, components and templates for everything Bösger Digital ships: boesger.com, the blog, LinkedIn graphics, product sites, apps, slides and documents.
 
 - **People:** open `index.html` in a browser (the full guide with live components and contrast table).
-- **AI agents:** read `DESIGN.md` (Google DESIGN.md format: tokens in YAML front matter, rules in prose). The skill draft is `skill/SKILL.md`.
+- **AI agents:** read `DESIGN.md` (Google DESIGN.md format: tokens in YAML front matter, rules in prose). The `boesger-design` agent skill (in the private agent config, `skills/boesger-design`) points agents here.
 
 ## Layout
 
@@ -20,7 +20,7 @@ One set of tokens, components and templates for everything Bösger Digital ships
 | `templates/document/` | A4 letter, offer, invoice (HTML to PDF). |
 | `templates/email/` | Email signature (inline styles). |
 | `templates/slides/`, `templates/word/` | PowerPoint masters and Word styles (generated). |
-| `tools/` | `build-tokens.mjs`, `build-icons.mjs`, `build-office.mjs`, `render.mjs`. |
+| `tools/` | `build-tokens.mjs`, `build-icons.mjs`, `build-office.mjs`, `render.mjs`, `vendor.mjs`. |
 | `previews/` | Rendered PNG and PDF of each template. |
 
 ## Commands
@@ -28,13 +28,14 @@ One set of tokens, components and templates for everything Bösger Digital ships
 Run from the repository root. Needs Node 20+; `render.mjs` needs `playwright-core` and a Chromium (`CHROMIUM_PATH`, default `/usr/bin/chromium`).
 
 ```sh
+npm ci --prefix design/tools                  # once: icon sources, playwright-core, pptxgenjs, docx
 node design/tools/build-tokens.mjs           # regenerate token files
 node design/tools/build-tokens.mjs --check   # CI (design-check workflow): fails on stale files or a contrast pair below AA
-npm ci --prefix design/tools                  # icon sources (lucide-static, simple-icons), playwright-core
 node design/tools/build-icons.mjs            # regenerate icon files from icons/icons.json (--check in CI)
-npx @google/design.md lint design/DESIGN.md  # DESIGN.md structure and references
+npx -y @google/design.md@0.4.0 lint design/DESIGN.md  # DESIGN.md structure and references
 node design/tools/build-office.mjs           # regenerate .pptx and .docx templates
-node design/tools/render.mjs [files...]      # render templates to design/previews/, overflow check
+node design/tools/render.mjs [files...]      # render templates to design/previews/, overflow check (--out <path> for one file)
+node design/tools/vendor.mjs <dir>           # copy tokens, components, fonts, logos and icons into another repo
 ```
 
 ## Changing something

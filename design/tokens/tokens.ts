@@ -67,4 +67,18 @@ export const radius = { xs: 6, sm: 10, md: 20, lg: 26, xl: 34, pill: 999 } as co
 export const hit = { min: 44, glove: 56 } as const;
 export const duration = { fast: 150, base: 200, slow: 300, reveal: 600 } as const;
 export const fonts = { sans: 'Geist', mono: 'Geist Mono', app: 'System' } as const;
+// Sizes follow iOS Dynamic Type defaults; for mono roles set fontFamily Platform.select({ ios: 'Menlo', android: 'monospace' }).
+export const type = {
+  display: { fontSize: 34, lineHeight: 36, fontWeight: '800', mono: false },
+  h1: { fontSize: 28, lineHeight: 30, fontWeight: '800', mono: false },
+  h2: { fontSize: 22, lineHeight: 24, fontWeight: '700', mono: false },
+  h3: { fontSize: 20, lineHeight: 25, fontWeight: '700', mono: false },
+  lead: { fontSize: 20, lineHeight: 32, fontWeight: '400', mono: false },
+  body: { fontSize: 17, lineHeight: 27, fontWeight: '400', mono: false },
+  small: { fontSize: 15, lineHeight: 23, fontWeight: '400', mono: false },
+  caption: { fontSize: 13, lineHeight: 19, fontWeight: '500', mono: false },
+  label: { fontSize: 12, lineHeight: 16, fontWeight: '600', mono: true },
+  code: { fontSize: 13, lineHeight: 20, fontWeight: '400', mono: true },
+} as const;
 export type Theme = keyof typeof color;
+export type TypeRole = keyof typeof type;

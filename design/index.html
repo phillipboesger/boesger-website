@@ -150,10 +150,6 @@ table.spec td.n { text-align: right; font-variant-numeric: tabular-nums; white-s
 .file { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-bg); font-size: 14px; }
 .file code { font: 600 13px/1.4 var(--font-mono); color: var(--color-text); overflow-wrap: anywhere; }
 pre.bd-codeblock { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.decisions { counter-reset: d; display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.decisions li { counter-increment: d; display: grid; grid-template-columns: 36px 1fr; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border-subtle); font-size: 15px; }
-.decisions li::before { content: counter(d); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--color-warm); color: var(--color-on-warm); font: 700 14px/1 var(--font-sans); }
-.decisions b { color: var(--color-text); }
 footer.site { background: var(--ocean-950); color: var(--ocean-200); padding-block: var(--space-7); font-size: 14px; }
 footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); align-items: center; }
 @media (max-width: 900px) {
@@ -191,7 +187,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
         <p class="bd-lead">Website, blog, LinkedIn, apps, slides, documents and invoices follow the same tokens and rules. People read this page. AI reads <span class="tok">DESIGN.md</span> and the token files next to it.</p>
       </div>
       <div class="status" aria-label="Document status">
-        <div><span>Version</span><strong>0.1, draft for review</strong></div>
+        <div><span>Version</span><strong>1.0, December 2026</strong></div>
         <div><span>Date</span><strong>6 December 2026</strong></div>
         <div><span>Owner</span><strong>Phillip Bösger</strong></div>
         <div><span>Source of truth</span><strong>design/tokens/tokens.json</strong></div>
@@ -211,7 +207,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
-    <a href="#principles">Principles</a><a href="#brand">Brand</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#shape">Shape and motion</a><a href="#imagery">Icons and imagery</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#apps">Apps</a><a href="#voice">Voice</a><a href="#channels">Channels</a><a href="#templates">Templates</a><a href="#ai">For AI</a><a href="#a11y">Accessibility</a><a href="#governance">Governance</a><a href="#decisions">Decisions</a>
+    <a href="#principles">Principles</a><a href="#brand">Brand</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#shape">Shape and motion</a><a href="#imagery">Icons and imagery</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#apps">Apps</a><a href="#voice">Voice</a><a href="#channels">Channels</a><a href="#templates">Templates</a><a href="#ai">For AI</a><a href="#a11y">Accessibility</a><a href="#governance">Governance</a>
   </div>
 </nav>
 
@@ -566,7 +562,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <tr><td>Ghost feature image, OG card</td><td class="n">1200 × 630 at 2x</td><td>Night</td><td><span class="tok">social/blog-hero.html</span></td></tr>
       <tr><td>Blog figure in the article</td><td class="n">1200 × 675</td><td>Day</td><td><span class="tok">social/blog-figure.html</span></td></tr>
       <tr><td>Website, product pages</td><td class="n">container 1120</td><td>Night, whole page</td><td><span class="tok">web/starter.html</span></td></tr>
-      <tr><td>Slides</td><td class="n">16:9, 13.33 × 7.5 in</td><td>Night bookends, Day content</td><td><span class="tok">slides/boesger-slides.pptx</span></td></tr>
+      <tr><td>Slides</td><td class="n">16:9, 13.33 × 7.5 in</td><td>Night: title, section, quote, closing. Day: content, two columns, image</td><td><span class="tok">slides/boesger-slides.pptx</span></td></tr>
       <tr><td>Letters, offers, reports, invoices</td><td class="n">A4</td><td>Day</td><td><span class="tok">document/*.html</span>, <span class="tok">word/boesger-document.docx</span></td></tr>
       <tr><td>Email signature</td><td class="n">about 560 wide</td><td>Day, inline styles</td><td><span class="tok">email/signature.html</span></td></tr>
       <tr><td>Apps, tools, admin screens</td><td class="n">phone first</td><td>Day default, Night optional</td><td>tokens and <span class="tok">components.css</span></td></tr>
@@ -582,8 +578,8 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
     <div class="tpl"><div class="shot contain"><img src="previews/linkedin-link.png" alt="LinkedIn link template"></div><h3>Link preview</h3><p>For posts that share a blog article.</p><code>templates/social/linkedin-link.html</code></div>
     <div class="tpl"><div class="shot contain"><img src="previews/blog-figure.png" alt="Blog figure template"></div><h3>Blog figure</h3><p>Day canvas, one message, the number is the hero, source line at the bottom.</p><code>templates/social/blog-figure.html</code></div>
     <div class="tpl"><div class="shot"><img src="previews/letter.png" alt="Letter template"></div><h3>Letter</h3><p>DIN 5008 address field for window envelopes, legal footer.</p><code>templates/document/letter.html</code></div>
-    <div class="tpl"><div class="shot"><img src="previews/invoice-sample.png" alt="Invoice template"></div><h3>Invoice</h3><p>Target look for the time-reports generator: same layout, Geist and Day tokens.</p><code>templates/document/invoice-sample.html</code></div>
-    <div class="tpl"><div class="slides-mock" aria-label="Slide masters"><div class="n">More AI, less manual work.<em></em></div><div class="d">Where we start<em></em></div><div class="d">Today · With AI<em></em></div><div class="n">Thank you.<em></em></div></div><h3>Slides and Word</h3><p>8 slide masters with real placeholders (title, section, content, two columns, quote, image, closing, blank) and a Word file with all paragraph styles.</p><code>templates/slides/boesger-slides.pptx · templates/word/boesger-document.docx</code></div>
+    <div class="tpl"><div class="shot"><img src="previews/invoice-sample.png" alt="Invoice template"></div><h3>Invoice</h3><p>The layout of the monthly time-reports invoice: DIN address window, Day tokens, GiroCode payment box, Factur-X data embedded.</p><code>templates/document/invoice-sample.html</code></div>
+    <div class="tpl"><div class="slides-mock" aria-label="Slide masters"><div class="n">More AI, less manual work.<em></em></div><div class="n">Where we start<em></em></div><div class="d">Today · With AI<em></em></div><div class="n">Thank you.<em></em></div></div><h3>Slides and Word</h3><p>8 slide masters with real placeholders (title, section, content, two columns, quote, image, closing, blank) and a Word file with all paragraph styles.</p><code>templates/slides/boesger-slides.pptx · templates/word/boesger-document.docx</code></div>
   </div>
 </div></section>
 
@@ -604,7 +600,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <pre class="bd-codeblock" data-theme="night"><span class="tok-c"># after any token change</span>
 node design/tools/build-tokens.mjs        <span class="tok-c"># writes css, ts, swift, json</span>
 node design/tools/build-tokens.mjs --check <span class="tok-c"># CI: stale or contrast fail = exit 1 (design-check workflow)</span>
-npx @google/design.md lint design/DESIGN.md
+npx -y @google/design.md@0.4.0 lint design/DESIGN.md
 node design/tools/build-icons.mjs         <span class="tok-c"># after editing icons/icons.json</span>
 node design/tools/render.mjs              <span class="tok-c"># previews, overflow check</span></pre>
       <ul class="rules" style="margin-top:var(--space-4)">
@@ -649,27 +645,9 @@ node design/tools/render.mjs              <span class="tok-c"># previews, overfl
   </div>
 </div></section>
 
-<section class="band" id="decisions"><div class="wrap">
-  <div class="sec-head"><div><span class="num">18</span><h2>Decisions</h2></div><p>What was decided in the review of version 0.1, and what is still open.</p></div>
-  <h3>Decided (2026-12-06)</h3>
-  <ol class="decisions">
-    <li><div><b>Themes.</b> Day is the default for apps, tools and everything built to work in. Night is the default for all websites.</div></li>
-    <li><div><b>Blog figures.</b> New posts use <span class="tok">social/blog-hero.html</span> and <span class="tok">blog-figure.html</span> from the next post on. Published posts keep their images.</div></li>
-    <li><div><b>Logo files.</b> The logo is vectorised to SVG in four colourways, with a proper on-dark version. The website header uses it without a filter.</div></li>
-    <li><div><b>Home of the guide.</b> boesger.com/design, linked from boesger.com/colors.</div></li>
-    <li><div><b>Icons.</b> One curated set of 134 icons with Bösger names, generated for web, React, Expo and SwiftUI. Material Symbols dropped.</div></li>
-  </ol>
-  <h3 style="margin-top:var(--space-6)">Still open</h3>
-  <ol class="decisions">
-    <li><div><b>Slides.</b> Night covers and section slides, Day content slides. Or all Night like the website?</div></li>
-    <li><div><b>Invoices.</b> The time-reports invoice already uses the logo and the cyan family, but still Inter, the old Midnight colours (#001222 text, #336D91 labels, a bright cyan #6BDFF1 table header) and its own layout. Move it to Geist, Day tokens and the template layout as a follow-up PR?</div></li>
-    <li><div><b>Agent skill.</b> Install the <span class="tok">boesger-design</span> skill for all agents, so every new UI starts from this guide?</div></li>
-  </ol>
-</div></section>
-
 </main>
 
-<footer class="site"><div class="wrap"><span>Bösger Digital design guide, version 0.1</span><span>Geist and Geist Mono are licensed under the SIL Open Font License.</span></div></footer>
+<footer class="site"><div class="wrap"><span>Bösger Digital design guide, version 1.0</span><span>Geist and Geist Mono are licensed under the SIL Open Font License.</span></div></footer>
 
 <script>
 {

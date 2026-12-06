@@ -66,6 +66,19 @@ enum BD {
     enum Space { static let s1: CGFloat = 4; static let s2: CGFloat = 8; static let s3: CGFloat = 12; static let s4: CGFloat = 16; static let s5: CGFloat = 24; static let s6: CGFloat = 32; static let s7: CGFloat = 48; static let s8: CGFloat = 64; static let s9: CGFloat = 96 }
     enum Radius { static let xs: CGFloat = 6; static let sm: CGFloat = 10; static let md: CGFloat = 20; static let lg: CGFloat = 26; static let xl: CGFloat = 34; static let pill: CGFloat = 999 }
     enum Hit { static let min: CGFloat = 44; static let glove: CGFloat = 56 }
+    // Each font uses its iOS text style, so Dynamic Type scales it.
+    enum Text {
+        static let display = Font.system(.largeTitle, design: .default, weight: .heavy)
+        static let h1 = Font.system(.title, design: .default, weight: .heavy)
+        static let h2 = Font.system(.title2, design: .default, weight: .bold)
+        static let h3 = Font.system(.title3, design: .default, weight: .bold)
+        static let lead = Font.system(.title3, design: .default, weight: .regular)
+        static let body = Font.system(.body, design: .default, weight: .regular)
+        static let small = Font.system(.subheadline, design: .default, weight: .regular)
+        static let caption = Font.system(.footnote, design: .default, weight: .medium)
+        static let label = Font.system(.caption, design: .monospaced, weight: .semibold)
+        static let code = Font.system(.footnote, design: .monospaced, weight: .regular)
+    }
 }
 
 extension Color {

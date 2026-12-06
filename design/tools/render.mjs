@@ -1,10 +1,13 @@
 // Render design templates to previews (PNG/PDF) with playwright-core.
-// Usage: node design/tools/render.mjs [file ...]
+// Usage: node design/tools/render.mjs [--out <path>] [file ...]
 //   Files are HTML paths relative to design/, e.g. templates/social/blog-hero.html.
 //   No arguments: every .html under templates/ (email files without bd:size are skipped).
 //   Output goes to design/previews/<basename>.png (and .pdf for A4).
 //   bd:size "WxH" -> viewport screenshot with overflow check; "A4" -> PDF + first-page PNG;
 //   missing -> 1280x900 full-page screenshot.
+//   --out <path>: write to that path instead. Needs exactly one input file. An A4 template
+//   writes only the PDF, so --out must end in .pdf there. Relative paths resolve from the cwd.
+//   Browser: CHROMIUM_PATH (default /usr/bin/chromium). Needs the playwright-core package.
 // Exit 0 on success, 1 on OVERFLOW or any error.
 import { chromium } from 'playwright-core';
 import { readdir, mkdir } from 'node:fs/promises';
@@ -26,12 +29,27 @@ async function walk(dir) {
 }
 
 const args = process.argv.slice(2);
+let outPath = null;
+const outIdx = args.indexOf('--out');
+if (outIdx !== -1) {
+  const value = args[outIdx + 1];
+  if (!value || value.startsWith('--')) {
+    console.error('--out needs a path');
+    process.exit(1);
+  }
+  outPath = path.resolve(value);
+  args.splice(outIdx, 2);
+}
 const explicit = args.length > 0;
 const files = explicit
   ? args.map((a) => path.resolve(DESIGN, a))
   : await walk(path.join(DESIGN, 'templates'));
+if (outPath && (!explicit || files.length !== 1)) {
+  console.error('--out needs exactly one input file');
+  process.exit(1);
+}
 
-await mkdir(PREVIEWS, { recursive: true });
+await mkdir(outPath ? path.dirname(outPath) : PREVIEWS, { recursive: true });
 let failed = false;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' });
 const context = await browser.newContext({ deviceScaleFactor: 2 });
@@ -56,16 +74,20 @@ try {
       const outputs = [];
       if (size === null) {
         await page.setViewportSize({ width: 1280, height: 900 });
-        const out = path.join(PREVIEWS, `${name}.png`);
+        const out = outPath ?? path.join(PREVIEWS, `${name}.png`);
         await page.screenshot({ path: out, fullPage: true });
         outputs.push([out, 1280, 900]);
       } else if (size === 'A4') {
-        const pdf = path.join(PREVIEWS, `${name}.pdf`);
+        if (outPath && !outPath.endsWith('.pdf')) throw new Error(`${label}: A4 writes a PDF, --out must end in .pdf`);
+        const pdf = outPath ?? path.join(PREVIEWS, `${name}.pdf`);
         await page.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true });
-        await page.setViewportSize({ width: 794, height: 1123 });
-        const png = path.join(PREVIEWS, `${name}.png`);
-        await page.locator('.page').first().screenshot({ path: png });
-        outputs.push([pdf, 794, 1123], [png, 794, 1123]);
+        outputs.push([pdf, 794, 1123]);
+        if (!outPath) {
+          await page.setViewportSize({ width: 794, height: 1123 });
+          const png = path.join(PREVIEWS, `${name}.png`);
+          await page.locator('.page').first().screenshot({ path: png });
+          outputs.push([png, 794, 1123]);
+        }
       } else {
         const m = /^(\d+)x(\d+)$/.exec(size);
         if (!m) throw new Error(`${label}: unsupported bd:size "${size}"`);
@@ -95,7 +117,7 @@ try {
           console.log(`OVERFLOW ${label}`);
           failed = true;
         }
-        const out = path.join(PREVIEWS, `${name}.png`);
+        const out = outPath ?? path.join(PREVIEWS, `${name}.png`);
         await page.screenshot({ path: out });
         outputs.push([out, W, H]);
       }

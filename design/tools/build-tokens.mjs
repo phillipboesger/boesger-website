@@ -116,6 +116,21 @@ const shadowCss = (s) => {
 const family = (k) => src.font.family[k].$value.map((f) => (/\s/.test(f) && !f.includes('-') ? `"${f}"` : f)).join(', ');
 const typo = Object.entries(src.typography).filter(([k]) => !k.startsWith('$'));
 const famVar = (ref) => (ref.includes('mono') ? 'var(--font-mono)' : 'var(--font-sans)');
+// Native type scale: native apps use the system font with Dynamic Type, so each role maps to an
+// iOS default text style and its pt size. Weight and line-height ratio come from typography.
+const iosType = {
+  display: ['largeTitle', 34], h1: ['title', 28], h2: ['title2', 22], h3: ['title3', 20],
+  lead: ['title3', 20], body: ['body', 17], small: ['subheadline', 15], caption: ['footnote', 13],
+  label: ['caption', 12], code: ['footnote', 13],
+};
+const swiftWeight = { 400: '.regular', 500: '.medium', 600: '.semibold', 700: '.bold', 800: '.heavy' };
+const nativeType = typo.map(([k, t]) => {
+  if (!iosType[k]) throw new Error(`typography.${k} has no iOS text style in build-tokens.mjs (iosType)`);
+  const v = t.$value;
+  const [style, size] = iosType[k];
+  const lineHeight = Math.max(Math.round(size * v.lineHeight), size + 2);
+  return { role: k, style, size, lineHeight, weight: v.fontWeight, mono: v.fontFamily.includes('mono') };
+});
 
 let css = `/* ${header('')} */\n`;
 css += `/* Themes: Night (default, brand stage) and Day (documents, apps, admin). Set data-theme="day" on any element. */\n:root {\n`;
@@ -169,7 +184,12 @@ export const radius = { ${Object.entries(flat.radius).map(([k, v]) => `${k}: ${v
 export const hit = { min: ${hitMin}, glove: ${hitGlove} } as const;
 export const duration = { ${durations} } as const;
 export const fonts = { sans: 'Geist', mono: 'Geist Mono', app: 'System' } as const;
+// Sizes follow iOS Dynamic Type defaults; for mono roles set fontFamily Platform.select({ ios: 'Menlo', android: 'monospace' }).
+export const type = {
+${nativeType.map((r) => `  ${r.role}: { fontSize: ${r.size}, lineHeight: ${r.lineHeight}, fontWeight: '${r.weight}', mono: ${r.mono} },`).join('\n')}
+} as const;
 export type Theme = keyof typeof color;
+export type TypeRole = keyof typeof type;
 `;
 
 const swiftColor = (hex) => {
@@ -193,6 +213,10 @@ ${swiftTheme('night')}
     enum Space { ${Object.entries(flat.space).map(([k, v]) => `static let s${k}: CGFloat = ${v}`).join('; ')} }
     enum Radius { ${Object.entries(flat.radius).map(([k, v]) => `static let ${k}: CGFloat = ${v}`).join('; ')} }
     enum Hit { static let min: CGFloat = ${hitMin}; static let glove: CGFloat = ${hitGlove} }
+    // Each font uses its iOS text style, so Dynamic Type scales it.
+    enum Text {
+${nativeType.map((r) => `        static let ${r.role} = Font.system(.${r.style}, design: ${r.mono ? '.monospaced' : '.default'}, weight: ${swiftWeight[r.weight]})`).join('\n')}
+    }
 }
 
 extension Color {

@@ -1,5 +1,5 @@
 // Generates the Bösger Digital Office templates from design/tokens/tokens.flat.json.
-// Usage: cd design/tools && node build-office.mjs
+// Usage: node design/tools/build-office.mjs
 // Outputs: design/templates/slides/boesger-slides.pptx (8 masters, 8 samples)
 //          design/templates/word/boesger-document.docx (A4, paragraph styles, sample)
 // Colours are read from tokens only; dependencies come from design/tools/node_modules.
