@@ -1,0 +1,207 @@
+{
+  "$comment": "Bösger Digital icon set. Curated from Lucide (ISC) and Simple Icons (CC0). Edit this file, then run node design/tools/build-icons.mjs. `name` is the Bösger name used in code; `lucide` or `simple` is the source file; `sf` is the SF Symbol for SwiftUI apps.",
+  "sources": { "lucide-static": "1.77.0", "simple-icons": "16.38.0" },
+  "groups": [
+    {
+      "id": "navigation",
+      "label": "Navigation",
+      "icons": [
+        { "name": "menu", "lucide": "menu", "sf": "line.3.horizontal", "use": "Open the menu" },
+        { "name": "close", "lucide": "x", "sf": "xmark", "use": "Close, dismiss, clear a field" },
+        { "name": "back", "lucide": "chevron-left", "sf": "chevron.left", "use": "Back, previous" },
+        { "name": "forward", "lucide": "chevron-right", "sf": "chevron.right", "use": "Next, open a row" },
+        { "name": "expand", "lucide": "chevron-down", "sf": "chevron.down", "use": "Expand, dropdown" },
+        { "name": "collapse", "lucide": "chevron-up", "sf": "chevron.up", "use": "Collapse" },
+        { "name": "arrow-right", "lucide": "arrow-right", "sf": "arrow.right", "use": "Call to action, continue" },
+        { "name": "arrow-left", "lucide": "arrow-left", "sf": "arrow.left", "use": "Return to a list" },
+        { "name": "external", "lucide": "arrow-up-right", "sf": "arrow.up.right", "use": "Link leaves the site" },
+        { "name": "more", "lucide": "ellipsis", "sf": "ellipsis", "use": "More actions" },
+        { "name": "search", "lucide": "search", "sf": "magnifyingglass", "use": "Search" },
+        { "name": "home", "lucide": "house", "sf": "house", "use": "Home, start page" },
+        { "name": "dashboard", "lucide": "layout-dashboard", "sf": "square.grid.2x2", "use": "Dashboard, overview" },
+        { "name": "drag", "lucide": "grip-vertical", "sf": "line.3.horizontal", "use": "Drag to reorder" }
+      ]
+    },
+    {
+      "id": "actions",
+      "label": "Actions",
+      "icons": [
+        { "name": "add", "lucide": "plus", "sf": "plus", "use": "Add, new entry" },
+        { "name": "edit", "lucide": "pencil", "sf": "pencil", "use": "Edit" },
+        { "name": "compose", "lucide": "square-pen", "sf": "square.and.pencil", "use": "Write a new note or post" },
+        { "name": "delete", "lucide": "trash-2", "sf": "trash", "use": "Delete" },
+        { "name": "copy", "lucide": "copy", "sf": "doc.on.doc", "use": "Copy" },
+        { "name": "download", "lucide": "download", "sf": "arrow.down.to.line", "use": "Download, export" },
+        { "name": "upload", "lucide": "upload", "sf": "arrow.up.to.line", "use": "Upload, import" },
+        { "name": "share", "lucide": "share-2", "sf": "square.and.arrow.up", "use": "Share" },
+        { "name": "send", "lucide": "send", "sf": "paperplane", "use": "Send a message or mail" },
+        { "name": "save", "lucide": "save", "sf": "square.and.arrow.down", "use": "Save (only where saving is explicit)" },
+        { "name": "attach", "lucide": "paperclip", "sf": "paperclip", "use": "Attachment" },
+        { "name": "filter", "lucide": "funnel", "sf": "line.3.horizontal.decrease", "use": "Filter" },
+        { "name": "sort", "lucide": "arrow-up-down", "sf": "arrow.up.arrow.down", "use": "Sort" },
+        { "name": "refresh", "lucide": "refresh-cw", "sf": "arrow.clockwise", "use": "Reload, sync" },
+        { "name": "undo", "lucide": "undo-2", "sf": "arrow.uturn.backward", "use": "Undo" },
+        { "name": "show", "lucide": "eye", "sf": "eye", "use": "Show, preview" },
+        { "name": "hide", "lucide": "eye-off", "sf": "eye.slash", "use": "Hide, hidden" },
+        { "name": "settings", "lucide": "settings", "sf": "gearshape", "use": "Settings" },
+        { "name": "sign-in", "lucide": "log-in", "sf": "person.crop.circle.badge.checkmark", "use": "Sign in" },
+        { "name": "sign-out", "lucide": "log-out", "sf": "rectangle.portrait.and.arrow.right", "use": "Sign out" }
+      ]
+    },
+    {
+      "id": "status",
+      "label": "Status and feedback",
+      "icons": [
+        { "name": "check", "lucide": "check", "sf": "checkmark", "use": "Done, selected" },
+        { "name": "success", "lucide": "circle-check", "sf": "checkmark.circle", "use": "Success message" },
+        { "name": "warning", "lucide": "triangle-alert", "sf": "exclamationmark.triangle", "use": "Warning message" },
+        { "name": "error", "lucide": "circle-alert", "sf": "exclamationmark.circle", "use": "Error message" },
+        { "name": "info", "lucide": "info", "sf": "info.circle", "use": "Information" },
+        { "name": "help", "lucide": "circle-help", "sf": "questionmark.circle", "use": "Help, explanation" },
+        { "name": "loading", "lucide": "loader-circle", "sf": "progress.indicator", "use": "Loading (spins)" },
+        { "name": "locked", "lucide": "lock", "sf": "lock", "use": "Locked, private" },
+        { "name": "unlocked", "lucide": "lock-open", "sf": "lock.open", "use": "Unlocked" },
+        { "name": "notify", "lucide": "bell", "sf": "bell", "use": "Notifications" },
+        { "name": "notify-off", "lucide": "bell-off", "sf": "bell.slash", "use": "Muted" },
+        { "name": "favourite", "lucide": "star", "sf": "star", "use": "Favourite, highlight" }
+      ]
+    },
+    {
+      "id": "time",
+      "label": "Time and calendar",
+      "icons": [
+        { "name": "time", "lucide": "clock", "sf": "clock", "use": "Time, hours" },
+        { "name": "timer", "lucide": "timer", "sf": "timer", "use": "Running timer, time tracking" },
+        { "name": "history", "lucide": "history", "sf": "clock.arrow.circlepath", "use": "History, versions" },
+        { "name": "calendar", "lucide": "calendar", "sf": "calendar", "use": "Date, calendar" },
+        { "name": "calendar-add", "lucide": "calendar-plus", "sf": "calendar.badge.plus", "use": "Book a call, add an appointment" },
+        { "name": "calendar-done", "lucide": "calendar-check", "sf": "calendar.badge.checkmark", "use": "Booked, attended" },
+        { "name": "calendar-range", "lucide": "calendar-range", "sf": "calendar", "use": "Period, week or month view" },
+        { "name": "calendar-due", "lucide": "calendar-clock", "sf": "calendar.badge.clock", "use": "Due date, reminder" },
+        { "name": "absent", "lucide": "calendar-x-2", "sf": "calendar.badge.minus", "use": "Absence, day off, sick day" },
+        { "name": "day", "lucide": "sun", "sf": "sun.max", "use": "Day theme, today" },
+        { "name": "night", "lucide": "moon", "sf": "moon", "use": "Night theme" }
+      ]
+    },
+    {
+      "id": "people",
+      "label": "People and contact",
+      "icons": [
+        { "name": "person", "lucide": "user", "sf": "person", "use": "Profile, one person" },
+        { "name": "team", "lucide": "users", "sf": "person.2", "use": "Team, participants" },
+        { "name": "contact", "lucide": "id-card", "sf": "person.text.rectangle", "use": "Contact record, customer" },
+        { "name": "mail", "lucide": "mail", "sf": "envelope", "use": "E-mail" },
+        { "name": "phone", "lucide": "phone", "sf": "phone", "use": "Phone" },
+        { "name": "chat", "lucide": "message-circle", "sf": "bubble.left", "use": "Chat, message" },
+        { "name": "video-call", "lucide": "video", "sf": "video", "use": "Video call" },
+        { "name": "location", "lucide": "map-pin", "sf": "mappin.and.ellipse", "use": "Address, site, place" },
+        { "name": "partner", "lucide": "handshake", "sf": "person.2.badge.plus", "use": "Partnership, collaboration" },
+        { "name": "talk", "lucide": "mic", "sf": "mic", "use": "Talk, podcast, voice note" }
+      ]
+    },
+    {
+      "id": "content",
+      "label": "Documents and media",
+      "icons": [
+        { "name": "document", "lucide": "file-text", "sf": "doc.text", "use": "Document, Polarion LiveDoc" },
+        { "name": "document-download", "lucide": "file-down", "sf": "arrow.down.doc", "use": "PDF or file download" },
+        { "name": "document-approved", "lucide": "file-check", "sf": "checkmark.seal", "use": "Approved, signed document" },
+        { "name": "project", "lucide": "folder-kanban", "sf": "folder", "use": "Project" },
+        { "name": "image", "lucide": "image", "sf": "photo", "use": "Image" },
+        { "name": "image-missing", "lucide": "image-off", "sf": "photo.badge.exclamationmark", "use": "Image missing" },
+        { "name": "camera", "lucide": "camera", "sf": "camera", "use": "Take a photo" },
+        { "name": "journal", "lucide": "book-open", "sf": "book", "use": "Journal, blog, docs" },
+        { "name": "note", "lucide": "notebook-pen", "sf": "note.text", "use": "Notes" },
+        { "name": "list", "lucide": "list", "sf": "list.bullet", "use": "Bullet list, list view" },
+        { "name": "list-ordered", "lucide": "list-ordered", "sf": "list.number", "use": "Numbered list" },
+        { "name": "bold", "lucide": "bold", "sf": "bold", "use": "Bold text" },
+        { "name": "italic", "lucide": "italic", "sf": "italic", "use": "Italic text" },
+        { "name": "heading", "lucide": "heading-2", "sf": "textformat.size", "use": "Heading" },
+        { "name": "table", "lucide": "table", "sf": "tablecells", "use": "Table" },
+        { "name": "rss", "lucide": "rss", "sf": "dot.radiowaves.up.forward", "use": "Feed, subscribe" }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "Business and coaching",
+      "icons": [
+        { "name": "invoice", "lucide": "receipt", "sf": "doc.plaintext", "use": "Invoice, receipt" },
+        { "name": "money", "lucide": "euro", "sf": "eurosign", "use": "Price, amount, budget" },
+        { "name": "consulting", "lucide": "briefcase-business", "sf": "briefcase", "use": "Consulting, engagement" },
+        { "name": "chart", "lucide": "chart-column", "sf": "chart.bar", "use": "Report, statistics" },
+        { "name": "growth", "lucide": "trending-up", "sf": "chart.line.uptrend.xyaxis", "use": "Result, improvement" },
+        { "name": "speed", "lucide": "gauge", "sf": "gauge.with.dots.needle.67percent", "use": "Performance, time saved" },
+        { "name": "goal", "lucide": "target", "sf": "target", "use": "Goal, focus" },
+        { "name": "workshop", "lucide": "presentation", "sf": "rectangle.on.rectangle", "use": "Workshop, talk, slides" },
+        { "name": "course", "lucide": "graduation-cap", "sf": "graduationcap", "use": "Course, training, coaching" },
+        { "name": "milestone", "lucide": "milestone", "sf": "signpost.right", "use": "Milestone, baseline, roadmap step" },
+        { "name": "flag", "lucide": "flag", "sf": "flag", "use": "Mark, report a problem" },
+        { "name": "tag", "lucide": "tag", "sf": "tag", "use": "Tag, label, release version" }
+      ]
+    },
+    {
+      "id": "dev",
+      "label": "Development and AI",
+      "icons": [
+        { "name": "ai", "lucide": "brain-circuit", "sf": "brain", "use": "AI as a topic. Echoes the logo mark" },
+        { "name": "ai-action", "lucide": "sparkles", "sf": "sparkles", "use": "Only on a button that runs AI (generate, summarise)" },
+        { "name": "code", "lucide": "code-xml", "sf": "chevron.left.forwardslash.chevron.right", "use": "Code, development" },
+        { "name": "terminal", "lucide": "terminal", "sf": "terminal", "use": "CLI, command" },
+        { "name": "branch", "lucide": "git-branch", "sf": "arrow.triangle.branch", "use": "Branch, variant" },
+        { "name": "pull-request", "lucide": "git-pull-request", "sf": "arrow.triangle.pull", "use": "Pull request, review" },
+        { "name": "merge", "lucide": "git-merge", "sf": "arrow.triangle.merge", "use": "Merge" },
+        { "name": "compare", "lucide": "git-compare", "sf": "arrow.left.arrow.right", "use": "Compare, diff, baseline compare" },
+        { "name": "bug", "lucide": "bug", "sf": "ladybug", "use": "Bug, defect" },
+        { "name": "package", "lucide": "package", "sf": "shippingbox", "use": "Release package, extension" },
+        { "name": "plugin", "lucide": "puzzle", "sf": "puzzlepiece.extension", "use": "Plugin, add-on, Polarion extension" },
+        { "name": "integration", "lucide": "plug", "sf": "powerplug", "use": "Integration, MCP server, connector" },
+        { "name": "workflow", "lucide": "workflow", "sf": "point.3.connected.trianglepath.dotted", "use": "Workflow, automation" },
+        { "name": "server", "lucide": "server", "sf": "server.rack", "use": "Server, hosting" },
+        { "name": "database", "lucide": "database", "sf": "cylinder", "use": "Database, repository" },
+        { "name": "cloud", "lucide": "cloud", "sf": "cloud", "use": "Cloud service" },
+        { "name": "api-key", "lucide": "key-round", "sf": "key", "use": "Token, API key" },
+        { "name": "secure", "lucide": "shield-check", "sf": "checkmark.shield", "use": "Security, compliance" },
+        { "name": "web", "lucide": "globe", "sf": "globe", "use": "Website, language" },
+        { "name": "desktop", "lucide": "monitor", "sf": "desktopcomputer", "use": "Desktop, browser view" },
+        { "name": "mobile", "lucide": "smartphone", "sf": "iphone", "use": "Mobile, app" },
+        { "name": "layers", "lucide": "layers", "sf": "square.3.layers.3d", "use": "Architecture layers, stack" }
+      ]
+    },
+    {
+      "id": "alm",
+      "label": "Polarion and ALM",
+      "icons": [
+        { "name": "requirement", "lucide": "clipboard-list", "sf": "list.clipboard", "use": "Requirement, specification" },
+        { "name": "work-item", "lucide": "square-check-big", "sf": "checkmark.square", "use": "Work item, task" },
+        { "name": "test", "lucide": "flask-conical", "sf": "flask", "use": "Test case, test run" },
+        { "name": "checklist", "lucide": "list-checks", "sf": "checklist", "use": "Review checklist, acceptance criteria" },
+        { "name": "trace", "lucide": "link", "sf": "link", "use": "Traceability link" },
+        { "name": "trace-graph", "lucide": "network", "sf": "point.3.filled.connected.trianglepath.dotted", "use": "Trace graph, impact analysis" },
+        { "name": "review", "lucide": "message-square-text", "sf": "text.bubble", "use": "Review comment" },
+        { "name": "inspect", "lucide": "scan-search", "sf": "doc.text.magnifyingglass", "use": "Review, inspect, validate" },
+        { "name": "widget", "lucide": "blocks", "sf": "square.stack.3d.up", "use": "Widget, building block, macro" }
+      ]
+    },
+    {
+      "id": "craft",
+      "label": "Craft (Werkbuch)",
+      "icons": [
+        { "name": "tool", "lucide": "hammer", "sf": "hammer", "use": "Work, trade" },
+        { "name": "site", "lucide": "hard-hat", "sf": "building.2", "use": "Construction site" },
+        { "name": "measure", "lucide": "ruler", "sf": "ruler", "use": "Measure, dimensions" }
+      ]
+    },
+    {
+      "id": "social",
+      "label": "Brand marks (social)",
+      "$comment": "Filled marks, only as link targets in footers, signatures and contact blocks. LinkedIn is not in Simple Icons (trademark): use the official mark assets/images/linkedin.png.",
+      "icons": [
+        { "name": "github", "simple": "github", "use": "GitHub profile or repository" },
+        { "name": "ghost", "simple": "ghost", "use": "Blog on Ghost" },
+        { "name": "instagram", "simple": "instagram", "use": "Instagram (photography)" },
+        { "name": "youtube", "simple": "youtube", "use": "Video" },
+        { "name": "calendly", "simple": "calendly", "use": "Booking link" }
+      ]
+    }
+  ]
+}

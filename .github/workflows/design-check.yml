@@ -1,0 +1,30 @@
+name: Design system check
+
+on:
+  pull_request:
+    paths: ["design/**"]
+  push:
+    branches: ["main"]
+    paths: ["design/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install design tools
+        run: npm ci --prefix design/tools
+      - name: Icon set current
+        run: node design/tools/build-icons.mjs --check
+      - name: Tokens current and contrast pairs pass AA
+        run: node design/tools/build-tokens.mjs --check
+      - name: DESIGN.md lint
+        run: |
+          npx -y @google/design.md@0.4.0 lint design/DESIGN.md > lint.json || true
+          node -e 'const j=require("./lint.json"); console.log(JSON.stringify(j.summary)); if (j.summary.errors || j.summary.warnings) process.exit(1)'

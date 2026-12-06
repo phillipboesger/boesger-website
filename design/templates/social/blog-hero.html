@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="bd:size" content="1200x630">
+  <title>Blog hero and OG card 1200x630</title>
+  <!-- Ghost feature image and og:image. Render at 2x (2400x1260); Ghost recommends at least 2000 px wide.
+       Keep the headline inside the middle 1000px: Ghost and LinkedIn crop the edges on small screens. -->
+  <link rel="stylesheet" href="../../components/fonts.css">
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="social.css">
+  <style>
+    .canvas { width: 1200px; height: 630px; padding: 72px 100px 56px; }
+    .content { gap: 24px; max-width: 900px; }
+    h1 { font-size: 84px; text-transform: none; }
+    .eyebrow { --eyebrow-size: 20px; }
+    .bar { width: 100px; height: 7px; }
+    .logo { --logo-h: 45px; }
+    .canvas .motif { width: 30%; right: -40px; top: -70px; bottom: auto; transform: scaleY(-1); }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <svg class="motif" viewBox="0 0 400 400" aria-hidden="true">
+      <g stroke="#62D6FF" stroke-opacity=".5" stroke-width="1.5" fill="none"><path d="M40 300L130 210L240 260L330 150L380 220M130 210L170 90L330 150M240 260L280 370M170 90L60 140L40 300"/></g>
+      <g fill="#62D6FF"><circle cx="40" cy="300" r="5"/><circle cx="130" cy="210" r="7"/><circle cx="240" cy="260" r="5"/><circle cx="330" cy="150" r="8"/><circle cx="380" cy="220" r="4"/><circle cx="170" cy="90" r="5"/><circle cx="60" cy="140" r="4"/><circle cx="280" cy="370" r="5"/></g>
+    </svg>
+    <div class="content">
+      <p class="eyebrow">Ready for review · Part 3</p>
+      <h1>Two MCP servers, <em>one Polarion.</em></h1>
+      <div class="bar"></div>
+    </div>
+    <div class="foot">
+      <img class="logo" src="../../../assets/logo/boesger-digital-logo-on-dark.svg" alt="Bösger Digital">
+      <span class="handle">Polarion × AI</span>
+    </div>
+  </div>
+</body>
+</html>
