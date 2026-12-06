@@ -4,6 +4,19 @@
    Rules behind every component: one filled primary action per view, focus always
    visible, 44px minimum hit area, motion only on transform/opacity, tokens only. */
 
+/* ---------- Theme-level component values ---------- */
+:root,
+[data-theme="night"] {
+  --field-bg: var(--color-bg);
+  --stage-bg: linear-gradient(135deg, var(--cyan-400), var(--blue-400));
+  --stage-shadow: 0 12px 28px rgba(10, 76, 166, 0.28);
+}
+[data-theme="day"] {
+  --field-bg: var(--color-surface);
+  --stage-bg: var(--color-accent);
+  --stage-shadow: none;
+}
+
 /* ---------- Base ---------- */
 .bd {
   font: var(--type-body);
@@ -87,12 +100,8 @@
 .bd-btn--primary { background: var(--color-accent); color: var(--color-on-accent); }
 .bd-btn--primary:hover { background: var(--color-accent-hover); }
 .bd-btn--primary:active { background: var(--color-accent-pressed); }
-/* Night stage: the brand gradient and a soft glow, only on the one primary CTA */
-:root:not([data-theme="day"]) .bd-btn--primary.bd-btn--stage,
-[data-theme="night"] .bd-btn--primary.bd-btn--stage {
-  background: linear-gradient(135deg, var(--cyan-400), var(--blue-400));
-  box-shadow: 0 12px 28px rgba(10, 76, 166, 0.28);
-}
+/* Stage CTA: brand gradient and glow on Night, plain accent on Day (theme-level vars nest correctly) */
+.bd-btn--primary.bd-btn--stage { background: var(--stage-bg); box-shadow: var(--stage-shadow); }
 .bd-btn--primary.bd-btn--stage:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
 .bd-btn--secondary { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
@@ -137,20 +146,11 @@
   padding: 10px 14px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  background: var(--field-bg);
   color: var(--color-text-body);
   font: var(--type-body);
   transition: border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
 }
-:root:not([data-theme="day"]) .bd-input,
-:root:not([data-theme="day"]) .bd-select,
-:root:not([data-theme="day"]) .bd-textarea,
-[data-theme="night"] .bd-input,
-[data-theme="night"] .bd-select,
-[data-theme="night"] .bd-textarea { background: var(--color-bg); }
-[data-theme="day"] .bd-input,
-[data-theme="day"] .bd-select,
-[data-theme="day"] .bd-textarea { background: var(--color-surface); }
 .bd-textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
 .bd-input::placeholder,
 .bd-textarea::placeholder { color: var(--color-text-muted); opacity: 0.8; }
