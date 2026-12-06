@@ -426,7 +426,8 @@ steps 1 to 4, between components 5 and 6, between sections 7 to 9.
 
   To fill a deck, open the pptx with python-pptx, delete the sample slides, add slides from
   `prs.slide_layouts` by the master name and fill their placeholders. At most one idea and
-  six bullets per content slide; render one slide per master and look at it before handing over.
+  six bullets per content slide; convert the deck to PDF (`soffice --headless --convert-to pdf`)
+  and look at every slide before handing over.
 - **Social canvases:** keep text in the middle 80%; the logo sits bottom left, the handle bottom right.
 - Group with space first, borders second. Align to shared edges.
 
