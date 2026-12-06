@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="bd:size" content="1280x1600">
   <title>Product name · Bösger Digital</title>
   <meta name="description" content="One sentence that says what this is and who it helps.">
   <meta property="og:image" content="/assets/images/og-card.png">
@@ -19,7 +18,8 @@
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-text); text-decoration: none; font: 700 15px/1 var(--font-sans); letter-spacing: -0.01em; }
     .brand img { width: 28px; height: 28px; }
     .hero { padding: clamp(64px, 12vw, 140px) 0 clamp(56px, 9vw, 112px); }
-    .hero .bd-stack { gap: var(--space-5); max-width: 760px; }
+    .hero .bd-stack { gap: var(--space-5); }
+    .hero .bd-stack > * { max-width: 760px; }
     .hero .bd-display span { color: var(--color-accent); }
     .proof { display: flex; flex-wrap: wrap; gap: var(--space-6); margin-top: var(--space-6); }
     .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--color-accent-tint); color: var(--color-accent); margin-bottom: var(--space-4); }
