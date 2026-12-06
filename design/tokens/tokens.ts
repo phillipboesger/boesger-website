@@ -65,6 +65,6 @@ export const color = {
 export const space = { s1: 4, s2: 8, s3: 12, s4: 16, s5: 24, s6: 32, s7: 48, s8: 64, s9: 96 } as const;
 export const radius = { xs: 6, sm: 10, md: 20, lg: 26, xl: 34, pill: 999 } as const;
 export const hit = { min: 44, glove: 56 } as const;
-export const duration = { fast: 150, base: 200, slow: 300 } as const;
+export const duration = { fast: 150, base: 200, slow: 300, reveal: 600 } as const;
 export const fonts = { sans: 'Geist', mono: 'Geist Mono', app: 'System' } as const;
 export type Theme = keyof typeof color;

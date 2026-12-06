@@ -194,7 +194,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
         <figure><img src="previews/blog-hero.png" alt="Blog hero image"><figcaption>Blog hero and OG card</figcaption></figure>
         <figure><img src="previews/starter.png" alt="Website starter page"><figcaption>Website</figcaption></figure>
       </div>
-      <figure class="a4"><img src="previews/report.png" alt="A4 offer document"><figcaption>Offer, A4</figcaption></figure>
+      <figure class="a4"><img src="previews/offer.png" alt="A4 offer document"><figcaption>Offer, A4</figcaption></figure>
     </div>
   </div>
 </header>
@@ -386,7 +386,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
         </tbody>
       </table></div>
       <ul class="rules" style="margin-top:var(--space-4)">
-        <li>Animate transform and opacity only. Everything stops under reduced motion.</li>
+        <li>Move things with transform and opacity only. Everything stops under reduced motion.</li>
         <li>No slide-in content, no swipe hints, no bouncing. Content is there when the page loads.</li>
       </ul>
     </div>
@@ -561,7 +561,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
     <div>
       <pre class="bd-codeblock" data-theme="night"><span class="tok-c"># after any token change</span>
 node design/tools/build-tokens.mjs        <span class="tok-c"># writes css, ts, swift, json</span>
-node design/tools/build-tokens.mjs --check <span class="tok-c"># CI: stale or contrast fail = exit 1</span>
+node design/tools/build-tokens.mjs --check <span class="tok-c"># CI: stale or contrast fail = exit 1 (design-check workflow)</span>
 npx @google/design.md lint design/DESIGN.md
 node design/tools/render.mjs              <span class="tok-c"># previews, overflow check</span></pre>
       <ul class="rules" style="margin-top:var(--space-4)">

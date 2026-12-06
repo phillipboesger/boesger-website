@@ -75,17 +75,21 @@ try {
         const over = await page.evaluate(([w, h]) => {
           const de = document.documentElement;
           // Content must stay inside the canvas; decorative .motif may bleed on purpose.
-          const canvasOver = [...document.querySelectorAll('.canvas')].some((c) => {
-            const box = c.getBoundingClientRect();
-            return [...c.querySelectorAll('*')]
+          // Without .canvas (e.g. email signatures) the declared size itself is the box.
+          const canvases = [...document.querySelectorAll('.canvas')];
+          const boxes = canvases.length
+            ? canvases.map((c) => [c, c.getBoundingClientRect()])
+            : [[document.body, { left: 0, top: 0, right: w, bottom: h }]];
+          const over = boxes.some(([c, box]) =>
+            [...c.querySelectorAll('*')]
               .filter((el) => !el.closest('.motif'))
               .some((el) => {
                 const r = el.getBoundingClientRect();
                 const clipped = el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflow !== 'visible';
                 return clipped || r.left < box.left - 1 || r.top < box.top - 1 || r.right > box.right + 1 || r.bottom > box.bottom + 1;
-              });
-          });
-          return de.scrollWidth > w || de.scrollHeight > h || canvasOver;
+              }),
+          );
+          return de.scrollWidth > w || de.scrollHeight > h || over;
         }, [W, H]);
         if (over) {
           console.log(`OVERFLOW ${label}`);

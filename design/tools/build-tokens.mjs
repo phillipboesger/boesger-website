@@ -23,11 +23,22 @@ const hexOf = (c) => {
   c = resolve(c);
   return c.hex.toUpperCase();
 };
+// rgb channels come from `hex` (the same source the contrast check uses), never from `components`.
+const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const rgba = (c) => {
   c = resolve(c);
   if (c.alpha === undefined || c.alpha === 1) return c.hex.toUpperCase();
-  const [r, g, b] = c.components.map((x) => Math.round(x * 255));
+  const [r, g, b] = rgbOf(c.hex);
   return `rgba(${r}, ${g}, ${b}, ${c.alpha})`;
+};
+// Composite a colour token over an opaque background hex (alpha-aware contrast input).
+const blend = (c, under) => {
+  c = resolve(c);
+  if (c.alpha === undefined || c.alpha === 1) return c.hex.toUpperCase();
+  const f = rgbOf(c.hex);
+  const b = rgbOf(under);
+  const mix = f.map((v, i) => Math.round(v * c.alpha + b[i] * (1 - c.alpha)));
+  return '#' + mix.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
 };
 const px = (d) => `${d.value}${d.unit}`;
 const leaves = (node, prefix = []) =>
@@ -61,16 +72,28 @@ const pairs = [
   ['text', 'bg', 4.5], ['text-body', 'bg', 4.5], ['text-body', 'surface', 4.5], ['text-muted', 'bg', 4.5],
   ['text-muted', 'surface', 4.5], ['text-muted', 'bg-section', 4.5], ['accent', 'bg', 4.5], ['accent', 'surface', 4.5],
   ['link', 'bg', 4.5], ['link', 'surface', 4.5], ['on-accent', 'accent', 4.5], ['on-accent', 'accent-hover', 4.5],
-  ['on-warm', 'warm', 4.5], ['success', 'bg', 4.5], ['warning', 'bg', 4.5], ['danger', 'bg', 4.5],
-  ['danger', 'surface', 4.5], ['focus', 'bg', 3], ['focus', 'surface', 3],
+  ['on-warm', 'warm', 4.5], ['success', 'bg', 4.5], ['success', 'surface', 4.5], ['warning', 'bg', 4.5], ['warning', 'surface', 4.5],
+  ['danger', 'bg', 4.5], ['danger', 'surface', 4.5], ['focus', 'bg', 3], ['focus', 'surface', 3],
 ];
 const dayOnly = [['border-strong', 'surface', 3], ['border-strong', 'bg', 3], ['success', 'success-tint', 4.5], ['warning', 'warning-tint', 4.5], ['danger', 'danger-tint', 4.5], ['accent', 'accent-tint', 4.5]];
 const failures = [];
 const report = [];
+// Colour consistency: components (used by nothing now, kept for design tools) must agree with hex.
+for (const [p, t] of leaves(src.color)) {
+  const v = t.$value;
+  if (v && typeof v === 'object' && v.hex && v.components) {
+    const ok = v.components.length === 3 && v.components.every((x, i) => Math.round(x * 255) === rgbOf(v.hex)[i]);
+    if (!ok) failures.push(`color.${p.join('.')}: components disagree with hex ${v.hex} (run --fix)`);
+  }
+}
 for (const theme of ['night', 'day']) {
   const list = theme === 'day' ? [...pairs, ...dayOnly] : pairs;
+  // Alpha colours are composited: a translucent bg over the page bg, a translucent fg over the resolved bg.
+  const page = hexOf(src.color[theme].bg.$value);
   for (const [fg, bg, min] of list) {
-    const r = ratio(hexOf(src.color[theme][fg].$value), hexOf(src.color[theme][bg].$value));
+    const bgHex = blend(src.color[theme][bg].$value, page);
+    const fgHex = blend(src.color[theme][fg].$value, bgHex);
+    const r = ratio(fgHex, bgHex);
     report.push({ theme, fg, bg, ratio: +r.toFixed(2), min });
     if (r < min) failures.push(`${theme}: ${fg} on ${bg} = ${r.toFixed(2)} (< ${min})`);
   }
@@ -121,6 +144,10 @@ for (const [p, t] of leaves(src.space)) flat.space[kebab(p)] = t.$value.value;
 for (const [p, t] of leaves(src.radius)) flat.radius[kebab(p)] = t.$value.value;
 
 const camel = (s) => s.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+// Hit targets and durations: read from tokens.json (size.hit-*, duration.*).
+const hitMin = get('size.hit-min').$value.value;
+const hitGlove = get('size.hit-glove').$value.value;
+const durations = leaves(src.duration).map(([p, t]) => `${kebab(p)}: ${t.$value.value}`).join(', ');
 const tsTheme = (th) => Object.entries(flat[th]).map(([k, v]) => `    ${camel(k)}: '${v}',`).join('\n');
 const ts = `// ${header('')}
 // React / React Native / TS. Apps use the system font (fonts.app) for Dynamic Type.
@@ -134,8 +161,8 @@ ${tsTheme('day')}
 } as const;
 export const space = { ${Object.entries(flat.space).map(([k, v]) => `s${k}: ${v}`).join(', ')} } as const;
 export const radius = { ${Object.entries(flat.radius).map(([k, v]) => `${k}: ${v}`).join(', ')} } as const;
-export const hit = { min: 44, glove: 56 } as const;
-export const duration = { fast: 150, base: 200, slow: 300 } as const;
+export const hit = { min: ${hitMin}, glove: ${hitGlove} } as const;
+export const duration = { ${durations} } as const;
 export const fonts = { sans: 'Geist', mono: 'Geist Mono', app: 'System' } as const;
 export type Theme = keyof typeof color;
 `;
@@ -160,7 +187,7 @@ ${swiftTheme('night')}
     }
     enum Space { ${Object.entries(flat.space).map(([k, v]) => `static let s${k}: CGFloat = ${v}`).join('; ')} }
     enum Radius { ${Object.entries(flat.radius).map(([k, v]) => `static let ${k}: CGFloat = ${v}`).join('; ')} }
-    enum Hit { static let min: CGFloat = 44; static let glove: CGFloat = 56 }
+    enum Hit { static let min: CGFloat = ${hitMin}; static let glove: CGFloat = ${hitGlove} }
 }
 
 extension Color {

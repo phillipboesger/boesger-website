@@ -1,8 +1,9 @@
 /* Bösger Digital web components.
    Requires ../tokens/tokens.css. Works in both themes: Night is the default,
-   add data-theme="day" on <html> or any container for the light theme.
+   add data-theme="day" on <html> or any container for the light theme. Themes nest both ways:
+   theme-dependent component values are custom properties set on each [data-theme] boundary.
    Rules behind every component: one filled primary action per view, focus always
-   visible, 44px minimum hit area, motion only on transform/opacity, tokens only. */
+   visible, 44px minimum hit area, movement only via transform/opacity, tokens only. */
 
 /* ---------- Theme-level component values ---------- */
 :root,
@@ -10,11 +11,19 @@
   --field-bg: var(--color-bg);
   --stage-bg: linear-gradient(135deg, var(--cyan-400), var(--blue-400));
   --stage-shadow: 0 12px 28px rgba(10, 76, 166, 0.28);
+  --eyebrow-warm: var(--color-warm);
+  --card-border: var(--color-border);
+  --card-shadow: none;
+  --dialog-border: var(--color-border);
 }
 [data-theme="day"] {
   --field-bg: var(--color-surface);
   --stage-bg: var(--color-accent);
   --stage-shadow: none;
+  --eyebrow-warm: var(--amber-800);
+  --card-border: var(--color-border-subtle);
+  --card-shadow: var(--shadow-sm);
+  --dialog-border: transparent;
 }
 
 /* ---------- Base ---------- */
@@ -52,8 +61,7 @@
   color: var(--color-accent);
   margin: 0;
 }
-.bd-eyebrow--warm { color: var(--color-warm); }
-[data-theme="day"] .bd-eyebrow--warm { color: var(--amber-800); }
+.bd-eyebrow--warm { color: var(--eyebrow-warm); }
 .bd-num { font-variant-numeric: tabular-nums; }
 .bd code, .bd-code { font: var(--type-code); }
 
@@ -159,7 +167,7 @@
 .bd-textarea:hover { border-color: var(--color-accent); }
 .bd-input:focus-visible,
 .bd-select:focus-visible,
-.bd-textarea:focus-visible { outline: none; border-color: var(--color-focus); box-shadow: 0 0 0 3px var(--color-accent-tint); }
+.bd-textarea:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; border-color: var(--color-focus); }
 .bd-input[aria-invalid="true"],
 .bd-textarea[aria-invalid="true"] { border-color: var(--color-danger); }
 .bd-input:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -177,18 +185,19 @@
 
 /* Segmented control: 2 to 4 options that switch a view */
 .bd-segmented { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius-pill); background: var(--color-bg-section); border: 1px solid var(--color-border-subtle); }
-.bd-segmented button { min-height: 36px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); font: 600 14px/1 var(--font-sans); cursor: pointer; }
+.bd-segmented button { position: relative; min-height: 36px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); font: 600 14px/1 var(--font-sans); cursor: pointer; }
+.bd-segmented button::after { content: ""; position: absolute; inset: -4px -1px; }
 .bd-segmented button[aria-pressed="true"],
 .bd-segmented button[aria-selected="true"] { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
 
 /* ---------- Surfaces ---------- */
 .bd-card {
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
   padding: var(--space-5);
+  box-shadow: var(--card-shadow);
 }
-[data-theme="day"] .bd-card { border-color: var(--color-border-subtle); box-shadow: var(--shadow-sm); }
 .bd-card--glass {
   background: var(--color-surface-glass);
   backdrop-filter: blur(12px);
@@ -247,14 +256,13 @@
   overflow: auto;
   background: var(--color-surface);
   color: var(--color-text-body);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--dialog-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   padding: var(--space-5);
   display: grid;
   gap: var(--space-4);
 }
-[data-theme="day"] .bd-dialog { border-color: transparent; }
 .bd-dialog__title { font: var(--type-h3); letter-spacing: var(--tracking-h3); color: var(--color-text); margin: 0; }
 .bd-dialog__body { font: var(--type-small); margin: 0; color: var(--color-text-body); }
 .bd-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-2); flex-wrap: wrap; }
@@ -302,7 +310,8 @@ dialog.bd-dialog::backdrop { background: rgba(7, 28, 52, 0.55); }
 .bd-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .bd-accent-bar { width: 64px; height: 4px; border-radius: var(--radius-pill); background: var(--color-accent); }
 
-/* Night stage background: the brand gradient with one cyan light source */
+/* Night stage background: the brand gradient with one cyan light source.
+   Night only: always pair it with data-theme="night" on the same element or an ancestor. */
 .bd-stage {
   background:
     radial-gradient(1000px 600px at 12% -10%, rgba(140, 210, 255, 0.22), transparent 60%),
@@ -312,6 +321,7 @@ dialog.bd-dialog::backdrop { background: rgba(7, 28, 52, 0.55); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .bd,
   .bd *,
   .bd *::before,
   .bd *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

@@ -13,7 +13,7 @@ One set of tokens, components and templates for everything Bösger Digital ships
 | `tokens/tokens.css`, `tokens.ts`, `BDTokens.swift`, `tokens.flat.json` | Generated, do not edit. |
 | `components/components.css`, `fonts.css` | Web components (`.bd-*`), Geist font faces. |
 | `templates/web/` | Website starter page. |
-| `templates/social/` | LinkedIn post and link image, blog hero and OG card, blog figure. |
+| `templates/social/` | LinkedIn post and link image, blog hero (also the OG card), blog figure. |
 | `templates/document/` | A4 letter, offer, invoice (HTML to PDF). |
 | `templates/email/` | Email signature (inline styles). |
 | `templates/slides/`, `templates/word/` | PowerPoint masters and Word styles (generated). |
@@ -26,7 +26,7 @@ Run from the repository root. Needs Node 20+; `render.mjs` needs `playwright-cor
 
 ```sh
 node design/tools/build-tokens.mjs           # regenerate token files
-node design/tools/build-tokens.mjs --check   # CI: fails on stale files or a contrast pair below AA
+node design/tools/build-tokens.mjs --check   # CI (design-check workflow): fails on stale files or a contrast pair below AA
 npx @google/design.md lint design/DESIGN.md  # DESIGN.md structure and references
 node design/tools/build-office.mjs           # regenerate .pptx and .docx templates
 node design/tools/render.mjs [files...]      # render templates to design/previews/, overflow check

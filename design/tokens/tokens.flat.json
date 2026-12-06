@@ -316,9 +316,23 @@
     },
     {
       "theme": "night",
+      "fg": "success",
+      "bg": "surface",
+      "ratio": 5.01,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
       "fg": "warning",
       "bg": "bg",
       "ratio": 7.44,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "warning",
+      "bg": "surface",
+      "ratio": 5.11,
       "min": 4.5
     },
     {
@@ -449,9 +463,23 @@
     },
     {
       "theme": "day",
+      "fg": "success",
+      "bg": "surface",
+      "ratio": 5.41,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
       "fg": "warning",
       "bg": "bg",
       "ratio": 5.91,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "warning",
+      "bg": "surface",
+      "ratio": 6.33,
       "min": 4.5
     },
     {

@@ -112,7 +112,7 @@ rounded:
   md: 20px
   lg: 26px
   xl: 34px
-  full: 9999px
+  full: 999px
 spacing:
   s1: 4px
   s2: 8px
@@ -124,7 +124,6 @@ spacing:
   s8: 64px
   s9: 96px
   container: 1120px
-  gutter-min: 16px
   hit-min: 44px
   hit-glove: 56px
 components:
@@ -302,8 +301,8 @@ Pick the theme by channel before writing anything:
 
 | Channel | Theme |
 |---|---|
-| Website hero, product pages, LinkedIn post and link image, blog hero and OG card, slide covers and section slides, LinkedIn banner | Night |
-| Website content sections, blog figures inside articles, documents (letter, offer, report, invoice), slide content, email signature, apps, admin screens | Day |
+| Website hero, product pages, LinkedIn post and link image, blog hero (also used as the OG card), slide covers and section slides, LinkedIn banner | Night |
+| Website content sections, blog figures inside articles, documents (letter, offer, invoice), slide content, email signature, apps, admin screens | Day |
 
 In HTML set `data-theme="night"` or `data-theme="day"` on the root or on a section.
 Themes nest: a Day section inside a Night page works.
@@ -389,8 +388,8 @@ steps 1 to 4, between components 5 and 6, between sections 7 to 9.
 - **Day:** tonal layers. Pale ocean ground, white cards with a faint shadow
   (`--shadow-sm` cards, `--shadow-md` hover, `--shadow-lg` dialogs and toasts).
 - **Night:** depth through lighter ocean steps and glass (`--color-surface-glass` with a
-  16px backdrop blur and a hairline border), not through shadows. One soft radial light
-  source in the stage background. `--shadow-glow` only on the stage button.
+  12px backdrop blur and a hairline border), not through shadows. One soft radial light
+  source in the stage background (`.bd-stage`, Night only). The stage button carries the one soft blue drop shadow.
 - Overlays: scrim `rgba(7, 28, 52, 0.55)` with a slight blur; sheets on mobile, dialogs on desktop.
 
 ## Shapes
@@ -409,7 +408,7 @@ Soft and round, never sharp.
 - **Imagery:** real photos of Phillip, real product screenshots with a radius and a soft shadow.
   No stock photos, no AI-generated people, no robots, no glowing brains.
 - **Motion:** 150ms hover and press, 200ms toggles, 300ms sheets and dialogs, 600ms marketing
-  reveals only. Animate transform and opacity only. Everything stops under
+  reveals only. Move things with transform and opacity only; colour fades on hover are fine. Everything stops under
   `prefers-reduced-motion`. No slide-in content, no swipe hints, no bouncing.
 
 ## Components
@@ -442,7 +441,7 @@ tokens. Markup examples live in `design/index.html` (section Components) and `de
 - **Data:** `.bd-table` inside `.bd-table-wrap`, numbers right aligned with `.is-num`,
   `.bd-codeblock` for code.
 - **Layout helpers:** `.bd-container`, `.bd-section`, `.bd-stack`, `.bd-grid`, `.bd-stage`
-  (Night background), `.bd-accent-bar` (short accent rule under titles).
+  (Night background, only together with `data-theme="night"`), `.bd-accent-bar` (short accent rule under titles).
 
 Interaction patterns (from Kairos and Werkbuch):
 
