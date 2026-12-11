@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Werkbuch Zeiten: time tracking for customer billing at carpentry businesses. A phone app for employees on site. It works offline, and nobody waits on a sync."
+    />
+    <link rel="canonical" href="https://boesger.com/work/werkbuch" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bösger Digital" />
+    <meta property="og:title" content="Werkbuch Zeiten | Phillip Bösger" />
+    <meta property="og:description" content="Werkbuch Zeiten: time tracking for customer billing at carpentry businesses. A phone app for employees on site. It works offline, and nobody waits on a sync." />
+    <meta property="og:url" content="https://boesger.com/work/werkbuch" />
+    <meta property="og:image" content="https://boesger.com/assets/images/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bösger Digital: More AI, less manual work." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Werkbuch Zeiten | Phillip Bösger" />
+    <meta name="twitter:description" content="Werkbuch Zeiten: time tracking for customer billing at carpentry businesses. A phone app for employees on site. It works offline, and nobody waits on a sync." />
+    <meta name="twitter:image" content="https://boesger.com/assets/images/og-card.png" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://boesger.com/work/werkbuch#page",
+      "url": "https://boesger.com/work/werkbuch",
+      "name": "Werkbuch Zeiten | Phillip Bösger",
+      "description": "Werkbuch Zeiten: time tracking for customer billing at carpentry businesses. A phone app for employees on site. It works offline, and nobody waits on a sync.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://boesger.com/#website"
+      },
+      "about": {
+        "@id": "https://boesger.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://boesger.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects & Portfolio",
+          "item": "https://boesger.com/work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Werkbuch Zeiten",
+          "item": "https://boesger.com/work/werkbuch"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="shortcut icon" href="../assets/images/boesger-digital.png" type="image/webp" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/boesger-digital.png" />
+    <link rel="icon" href="../assets/images/boesger-digital.png" type="image/webp" />
+    <title>Werkbuch Zeiten | Phillip Bösger</title>
+    <link rel="preload" href="../assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link href="../assets/css/style.css?v=20261122b" rel="stylesheet" />
+    <style>
+      /* Werkbuch Zeiten page only: store panel + invite note. Everything else comes from style.css. */
+      .store-panel { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+      .wb-invite-note {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.6;
+        max-width: 40rem;
+      }
+    </style>
+  </head>
+  </head>
+  <body>
+    <canvas id="network-canvas"></canvas>
+
+    <div class="page">
+      <header class="site-header" id="site-header">
+        <div class="site-header-inner">
+          <a href="../index.html" class="brand-logo-link">
+            <img src="../assets/logo/boesger-digital-logo-on-dark.svg" alt="Bösger Digital" class="brand-logo" />
+          </a>
+          <nav class="site-nav" aria-label="Hauptnavigation">
+            <a href="../index.html" class="nav-pill">Home</a>
+            <a href="../profile.html" class="nav-pill">Profile</a>
+            <a href="../work.html" class="nav-pill is-active">Projects</a>
+            <a href="../blog.html" class="nav-pill">Blog</a>
+          </nav>
+          <div class="nav-cta">
+            <a href="../contact.html" class="btn btn-primary btn-sm">Get in touch</a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+          <a href="../index.html" class="nav-pill">Home</a>
+          <a href="../profile.html" class="nav-pill">Profile</a>
+          <a href="../work.html" class="nav-pill is-active">Projects</a>
+          <a href="../blog.html" class="nav-pill">Blog</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="section-inner" style="padding: 28px 24px 64px">
+          <a href="../work.html" class="back-link">← Back to work</a>
+
+          <div class="product-hero" data-reveal>
+            <span class="product-badge">Werkbuch Zeiten · iOS &amp; Android</span>
+            <h1>Werkbuch Zeiten</h1>
+            <p class="product-tagline">Time tracking for customer billing at carpentry businesses.</p>
+            <p class="product-subtitle">A phone app for employees on site. It works offline, and nobody waits on a sync.</p>
+            <p class="trust-line">Punch in on the site, punch out on the site. The paperwork takes care of itself.</p>
+          </div>
+
+          <section id="get-the-app" aria-labelledby="wb-store" data-reveal style="scroll-margin-top: 100px">
+            <h2 class="section-title" id="wb-store">Get the app</h2>
+            <p class="section-lead">Free for employees. Your employer gives you everything you need to get started.</p>
+            <div class="glass-panel store-panel">
+              <div class="store-ctas">
+                <!-- swap: App Store link https://apps.apple.com/app/id6829661478 once Apple approves -->
+                <span class="store-badge is-soon" aria-label="Coming soon to the App Store">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="3" />
+                    <path d="M11 18.5h2" />
+                  </svg>
+                  <span class="store-badge-text">
+                    <span class="store-badge-small">Coming soon to the</span>
+                    <span class="store-badge-big">App Store</span>
+                  </span>
+                </span>
+                <!-- swap: Google Play link once Google approves (no app id yet) -->
+                <span class="store-badge is-soon" aria-label="Coming soon to Google Play">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 15a5 5 0 0 1 10 0" />
+                    <path d="M5 15h14" />
+                    <path d="M12 10V7.5" />
+                    <path d="M9 3.5 10 6M15 3.5 14 6" />
+                    <circle cx="9.2" cy="12.4" r="0.15" fill="currentColor" />
+                    <circle cx="14.8" cy="12.4" r="0.15" fill="currentColor" />
+                    <path d="M8 18.5h8" />
+                  </svg>
+                  <span class="store-badge-text">
+                    <span class="store-badge-small">Coming soon to</span>
+                    <span class="store-badge-big">Google Play</span>
+                  </span>
+                </span>
+              </div>
+              <p class="wb-invite-note">This app is for employees of businesses that use Werkbuch Zeiten. You need an invite code from your employer.</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="wb-how" data-reveal>
+            <h2 class="section-title" id="wb-how" style="margin-top: 44px">How it works</h2>
+            <div class="steps-grid">
+              <div class="glass-card step-card">
+                <div class="step-num">1</div>
+                <h4>Install the app</h4>
+                <p>One app on your own phone. No training, no manual.</p>
+              </div>
+              <div class="glass-card step-card">
+                <div class="step-num">2</div>
+                <h4>Enter your invite code</h4>
+                <p>Enter the 6-digit invite code you received from your employer. That puts you on your sites.</p>
+              </div>
+              <div class="glass-card step-card">
+                <div class="step-num">3</div>
+                <h4>Log time on site</h4>
+                <p>Start and stop right at the workbench, even without network. It syncs when a connection is back.</p>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="wb-why" data-reveal>
+            <h2 class="section-title" id="wb-why" style="margin-top: 44px">Why it fits the site</h2>
+            <div class="feature-grid">
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>Works offline</h4>
+                <p>Basement, roof, dead zone: record times anyway. Nothing is lost, nothing waits on a bar of signal.</p>
+              </div>
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>Built for work gloves</h4>
+                <p>Large touch targets you can hit with gloves on, standing, in a hurry, in the cold.</p>
+              </div>
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>Customer-ready reports</h4>
+                <p>Approved times turn into clean reports per construction site, ready for customer billing.</p>
+              </div>
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>Private by design</h4>
+                <p>This is a billing tool, not a monitoring tool. Werkbuch Zeiten does not track employee activity.</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="contact-band" data-reveal>
+            <h2>Questions about Werkbuch Zeiten?</h2>
+            <p>If your business wants clean hours instead of paper slips, or if you are an employee with a question, get in touch.</p>
+            <div class="hero-ctas">
+              <a href="../contact.html" class="btn btn-primary btn-lg">Get in touch</a>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-main footer-columns">
+          <div class="footer-col">
+            <a href="../index.html" class="brand-logo-link">
+              <img src="../assets/logo/boesger-digital-logo-on-dark.svg" alt="Bösger Digital" class="brand-logo" />
+            </a>
+            <p class="footer-tagline">More AI, less manual work.</p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-label">Elsewhere</p>
+            <div class="footer-pill-row">
+              <a href="https://www.linkedin.com/in/phillip-boesger-90691215a/" target="_blank" rel="noopener" class="footer-pill-link">
+                <img src="../assets/images/linkedin.png" alt="" />LinkedIn</a>
+              <a href="https://github.com/phillipboesger" target="_blank" rel="noopener" class="footer-pill-link">
+                <img src="../assets/images/github.png" alt="" />GitHub</a>
+              <a href="https://photography.boesger.com" target="_blank" rel="noopener" class="footer-pill-link">
+                <img src="../assets/images/logo_photography.png" alt="" />Photography</a>
+              <a href="https://www.instagram.com/phillip.bo/" target="_blank" rel="noopener" class="footer-pill-link">
+                <img src="../assets/images/instagram.png" alt="" />Instagram</a>
+
+              <a href="../colors.html" class="footer-pill-link">
+                <img src="../assets/images/colors.png" alt="" />Colors</a>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-internal">
+          <div class="site-footer-internal-inner">
+            <p class="footer-copy">© <span class="footer-year"></span> Phillip Bösger · Bösger Digital · boesger.com</p>
+            <div class="footer-legal-links">
+              <a href="../imprint.html" class="footer-legal-link">Impressum</a>
+            <a href="../privacy.html" class="footer-legal-link">Privacy</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../assets/js/network.js?v=20261015a"></script>
+    <script src="../assets/js/site.js?v=20261016b"></script>
+    <script>
+      document.querySelectorAll(".footer-year").forEach(function (el) {
+        el.textContent = new Date().getFullYear();
+      });
+    </script>
+  </body>
+</html>
