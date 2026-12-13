@@ -18,14 +18,14 @@
     <meta property="og:title" content="Werkbuch Zeiten | Phillip Bösger" />
     <meta property="og:description" content="Werkbuch Zeiten records hours per construction site for customer billing at craft businesses. A phone app for the team, a web app for the office, works offline." />
     <meta property="og:url" content="https://boesger.com/work/werkbuch" />
-    <meta property="og:image" content="https://boesger.com/assets/images/og-card.png" />
+    <meta property="og:image" content="https://boesger.com/assets/images/werkbuch-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Bösger Digital: More AI, less manual work." />
+    <meta property="og:image:alt" content="Werkbuch Zeiten: the office week view and the phone app." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Werkbuch Zeiten | Phillip Bösger" />
     <meta name="twitter:description" content="Werkbuch Zeiten records hours per construction site for customer billing at craft businesses. A phone app for the team, a web app for the office, works offline." />
-    <meta name="twitter:image" content="https://boesger.com/assets/images/og-card.png" />
+    <meta name="twitter:image" content="https://boesger.com/assets/images/werkbuch-og.png" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,8 +86,10 @@
         line-height: 1.6;
         max-width: 40rem;
       }
+      .wb-shot { margin: 0; }
+      .wb-shot img { display: block; width: 100%; height: auto; }
+      .wb-shot figcaption { margin-top: 12px; color: var(--text-muted); font-size: 13px; text-align: center; }
     </style>
-  </head>
   </head>
   <body>
     <canvas id="network-canvas"></canvas>
@@ -135,6 +137,11 @@
             </div>
           </div>
 
+          <figure class="wb-shot" data-reveal>
+            <img src="../assets/images/werkbuch-overview.webp" width="1600" height="968" alt="Werkbuch Zeiten: the office web app shows one week of hours per employee and site, next to it the phone app with the list of recorded days" />
+            <figcaption>The office week view and the phone app, both with demo data.</figcaption>
+          </figure>
+
           <section aria-labelledby="wb-why" data-reveal>
             <h2 class="section-title" id="wb-why" style="margin-top: 44px">What it does</h2>
             <div class="feature-grid">
@@ -159,6 +166,88 @@
                 <p>No clocking in, no location, and nobody sees the hours of a colleague.</p>
               </div>
             </div>
+          </section>
+
+          <section aria-labelledby="wb-built" data-reveal>
+            <h2 class="section-title" id="wb-built">What I built</h2>
+            <p class="section-lead">The whole product, from the first line in September 2026: app, web, API and the server it runs on.</p>
+            <div class="feature-grid">
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>Phone and tablet app</h4>
+                <p>One codebase for iPhone, iPad and Android, with a local database so it works without a connection. The iPad gets its own layout.</p>
+              </div>
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>Office web app</h4>
+                <p>Week, month and day views, sites, customers, absences and the export: a PDF for the customer, an Excel file for the office.</p>
+              </div>
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>API and offline sync</h4>
+                <p>A hand-written sync: the device creates the IDs, resending is safe, and every rejected change shows up in a conflict list with its reason.</p>
+              </div>
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>One rule engine</h4>
+                <p>Time, status, cutoff and sync logic live in one framework-free package used by app, web and server, with a 90&nbsp;% coverage floor.</p>
+              </div>
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>Tests and releases</h4>
+                <p>Unit and integration tests, browser runs and iOS simulator flows in GitHub Actions. iOS builds go to TestFlight and app updates come from my own server.</p>
+              </div>
+              <div class="glass-card feature-card">
+                <div class="feature-bar"></div>
+                <h4>Operations</h4>
+                <p>Self-hosted with Docker behind a Cloudflare tunnel, nightly backups with a daily check, automatic deletion of expired files, separate development and customer instances.</p>
+              </div>
+            </div>
+            <div class="stat-tile-grid">
+            <div class="glass-panel stat-tile"><div class="stat-tile-value">350+</div><div class="stat-tile-label">Merged pull requests</div></div>
+            <div class="glass-panel stat-tile"><div class="stat-tile-value">100+</div><div class="stat-tile-label">Decision records</div></div>
+            <div class="glass-panel stat-tile"><div class="stat-tile-value">440+</div><div class="stat-tile-label">Test files</div></div>
+            <div class="glass-panel stat-tile"><div class="stat-tile-value">90&nbsp;%</div><div class="stat-tile-label">Core coverage floor</div></div>
+            </div>
+          </section>
+
+          <section aria-labelledby="wb-stack" data-reveal>
+            <h2 class="section-title" id="wb-stack">Tech stack</h2>
+            <div class="compat-grid">
+              <div class="glass-panel compat-card">
+                <div class="compat-name">App</div>
+                <div class="compat-meta">React Native, Expo, Expo Router, SQLite</div>
+              </div>
+              <div class="glass-panel compat-card">
+                <div class="compat-name">Web</div>
+                <div class="compat-meta">React, Vite, Tailwind CSS, Radix, TanStack Router and Query</div>
+              </div>
+              <div class="glass-panel compat-card">
+                <div class="compat-name">API</div>
+                <div class="compat-meta">Node.js, Fastify, Zod, Drizzle ORM</div>
+              </div>
+              <div class="glass-panel compat-card">
+                <div class="compat-name">Data</div>
+                <div class="compat-meta">PostgreSQL, S3-compatible file storage</div>
+              </div>
+              <div class="glass-panel compat-card">
+                <div class="compat-name">Language and repo</div>
+                <div class="compat-meta">TypeScript, pnpm, Turborepo</div>
+              </div>
+              <div class="glass-panel compat-card">
+                <div class="compat-name">Testing</div>
+                <div class="compat-meta">Vitest, Jest, Testcontainers, Playwright, Maestro</div>
+              </div>
+              <div class="glass-panel compat-card">
+                <div class="compat-name">Infrastructure</div>
+                <div class="compat-meta">Docker Compose, Caddy, Cloudflare Tunnel, GitHub Actions</div>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="wb-how" data-reveal>
+            <h2 class="section-title" id="wb-how" style="margin-top: 44px">How I built it</h2>
+            <p class="section-lead">On my own, with AI coding agents. I decide what gets built and review it, the agents do much of the implementation, and automated tests run before changes are merged. Architecture decisions are written down, so neither I nor an agent has to guess later.</p>
           </section>
 
           <section id="get-the-app" aria-labelledby="wb-store" data-reveal style="scroll-margin-top: 100px">
