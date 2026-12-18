@@ -32,7 +32,7 @@ This repository is the canonical source for `boesger.com`: a fully static, multi
 ## Project Structure
 
 ```
-index.html                    Home — hero, work/portfolio teaser, blog teaser, contact CTA
+index.html                    Home — portrait hero, tools, client work, what I change, contact
 profile.html                  Profile — overview, CV, skills, working-with-me, about (tabbed)
 work.html                     Full work & portfolio grid
 work/
@@ -46,10 +46,9 @@ privacy.html                  Privacy policy
 
 assets/
   css/style.css               All styling; design tokens as CSS custom properties in :root
-  js/network.js               Animated particle-network canvas background (every page)
+  js/network.js               Animated particle-network canvas background (all pages but Home)
   js/site.js                  Nav, mobile menu, reveal-on-scroll, tabs, modal, carousel
-  js/home.js                  Home only: hero depth planes and the pinned split stage
-  css/home.css                Home only: split hero, stage, ledger, close
+  css/home.css                Home only: hero switch, tool cards, client work, contact
   fonts/                      Self-hosted Geist and Geist Mono (variable woff2)
   js/snowfall.js              Alternative background animation (currently unused)
   images/                     Photos, logos, product icons
@@ -73,7 +72,7 @@ No build step is required.
 
 Pushing to `main` triggers `.github/workflows/updateWebsite.yml`, which publishes the repository contents to GitHub Pages. The custom domain (`boesger.com`) and DNS/CDN are configured through Cloudflare and the repository's Pages settings.
 
-`style.css`, `site.js`, and `network.js` are cached for 4 hours at the edge (and by browsers). Each HTML page references them with a shared `?v=YYYYMMDDx` cache-busting query string — bump that string across every page when any of those three files change, so visitors don't get new markup paired with stale styles or scripts.
+`style.css`, `home.css`, `site.js`, and `network.js` are cached for 4 hours at the edge (and by browsers). Each HTML page references them with a shared `?v=YYYYMMDDx` cache-busting query string — bump that string across every page when any of those files change, so visitors don't get new markup paired with stale styles or scripts.
 
 ## Customization
 

@@ -12,10 +12,10 @@ This repo is the canonical `boesger.com` root. As of the July 2026 redesign it i
 
 ## Architecture
 
-A multi-page static site sharing one CSS file and two core JS files. There is no server-side routing or client-side SPA framework — every page is a real, independently-loadable `.html` file; navigation is plain `<a href>` between them.
+A multi-page static site sharing one CSS file and two core JS files (the home page skips `network.js` and adds `home.css`). There is no server-side routing or client-side SPA framework — every page is a real, independently-loadable `.html` file; navigation is plain `<a href>` between them.
 
 **Pages** (root level unless noted):
-- **`index.html`** — Home: sticky nav, hero, work/portfolio grid (teaser of `work.html`), blog band (teaser of `blog.html`), contact CTA band, footer. Per the design there is no Connect grid on Home — the link hub lives on `links.html`.
+- **`index.html`** — Home: sticky nav, portrait hero with the At work / Off duty switch (`#top`), tool cards (`#projects`), client work (`#work`), What I change (`#change`), contact (`#contact`), footer. Per the design there is no Connect grid on Home — the link hub lives on `links.html`.
 - **`profile.html`** — Overview / CV / Skills / Working-with-me / About, switched via the tab-bar pattern (see below). Includes the downloadable CV PDF and the skills-grid detail modal.
 - **`work.html`** — Full projects/portfolio grid (same card pattern as Home's, but standalone with intro copy).
 - **`work/ai-enablement-hub.html`, `work/daily-board.html`** (`daily-board.html` is unlisted and `noindex` since 2026-12-11 but must stay online: it is the App Store privacy-policy and support URL of the live app; the MCP, Docker and Code Editor product pages live in their own repos' `docs/index.html` on `polarion-mcp.boesger.com`, `polarion-docker.boesger.com` and `polarion.code.editor.boesger.com`; `boesger.com/work/polarion-*` 301-redirects there via Cloudflare, so never recreate those pages here) — Per-project detail pages: hero, stat tiles, feature grid, "see it in action" media carousel (where applicable), setup steps, compatibility table, install-command tabs, CTA band. Relative asset paths from this folder go up one level (`../assets/...`).
@@ -27,7 +27,7 @@ A multi-page static site sharing one CSS file and two core JS files. There is no
 
 **Shared assets:**
 - **`assets/css/style.css`** — All styling for every page. Design tokens (colors, spacing, radii, shadows, motion, typography) are CSS custom properties in `:root`, ported from the Bösger Digital design system (canonical source: `colors.html`). Responsive breakpoints: `900px` (nav collapses to a mobile menu, hero/blog grids stack), `640px`/`560px` (spacing and CTA adjustments).
-- **`assets/js/network.js`** — An IIFE that draws an animated particle-network on `<canvas id="network-canvas">`, rendered behind all content at `z-index: 0`. Loaded on every page.
+- **`assets/js/network.js`** — An IIFE that draws an animated particle-network on `<canvas id="network-canvas">`, rendered behind all content at `z-index: 0`. Loaded on every page except the home page.
 - **`assets/js/site.js`** — An IIFE handling sticky-header background on scroll, the mobile menu toggle, reveal-on-scroll (`[data-reveal]` + `IntersectionObserver`, respects `prefers-reduced-motion`), the generic tab-bar component (`[data-tabs]`, used by Profile's tabs and the product pages' install-command tabs), the skill-detail modal (Profile → Skills), and the product media carousel (`[data-carousel]`). Loaded on every page. Nav "active page" state is set statically per page (`.nav-pill.is-active` in the HTML) — there is no cross-page scroll-spy.
 - **`assets/js/snowfall.js`** — An alternative snowfall animation (currently **not loaded**). It targets `#bg-canvas` (which does not exist in the current HTML) and bundles a minified copy of Underscore.js. It can be enabled by swapping the canvas ID and script tag.
 
@@ -65,7 +65,7 @@ Legacy aliases (`--bg`, `--cyan`, `--blue`, `--border`, `--text`, `--radius`, �
 </a>
 ```
 
-The footer has a brand column and a public “Elsewhere” column. Its bottom bar (`.site-footer-internal` / `.site-footer-internal-inner`) holds the copyright line and legal links.
+The footer is one row: brand on the left, plain text links on the right (the column label is visually hidden). Its bottom bar (`.site-footer-internal` / `.site-footer-internal-inner`) holds the copyright line and legal links.
 
 **Work/portfolio card pattern** (`.glass-card.work-card`): an `<a>` wrapping a `.work-card-media` (icon + status `.badge`) and `.work-card-body` (`h3`, tagline, description, `.tag` chips, "Learn more →" link). Only add cards for things that are actually live/real — this section has previously contained AI-fabricated placeholder products; verify against the real product site or GitHub repo before adding one. Cards for projects with a detail page (see `work/*.html` above) link internally instead of to the external product site.
 
@@ -100,7 +100,7 @@ Skill-grid icons on `profile.html` are self-hosted under `assets/images/skill-*`
 
 ## Cache-busting
 
-`boesger.com` is proxied through Cloudflare, which caches `assets/css/style.css` and the `assets/js/*.js` files for **4 hours** (`Cache-Control: max-age=14400`) — and browsers cache them too. The filenames never change, so a plain deploy can leave visitors with stale CSS/JS paired against fresh HTML (new markup styled by old rules — this has happened, e.g. new-but-unstyled elements). Every HTML page references these files with the same `?v=YYYYMMDDx` query string; **bump that version string on every commit that changes `style.css`, `site.js`, or `network.js`, across every `.html` page, not just `index.html`** so the new URL bypasses both caches immediately everywhere. Grep for `?v=` across the repo (`grep -rn '?v=' --include='*.html'`) to find and update every reference together.
+`boesger.com` is proxied through Cloudflare, which caches `assets/css/style.css` and the `assets/js/*.js` files for **4 hours** (`Cache-Control: max-age=14400`) — and browsers cache them too. The filenames never change, so a plain deploy can leave visitors with stale CSS/JS paired against fresh HTML (new markup styled by old rules — this has happened, e.g. new-but-unstyled elements). Every HTML page references these files with the same `?v=YYYYMMDDx` query string; **bump that version string on every commit that changes `style.css`, `home.css`, `site.js`, or `network.js`, across every `.html` page, not just `index.html`** so the new URL bypasses both caches immediately everywhere. Grep for `?v=` across the repo (`grep -rn '?v=' --include='*.html'`) to find and update every reference together.
 
 ## Data correctness — redesign-specific note
 
@@ -112,11 +112,12 @@ The July 2026 redesign (Profile/CV/Skills/product-detail content) was ported fro
 - Root files `sitemap.xml`, `robots.txt` and `llms.txt` are hand-maintained: add new pages to all three plus the page's own head block. Cloudflare prepends its managed content-signals block to `robots.txt`.
 - CV PDFs in `assets/documents/` are build output of the `business` repo (`cv/dist/`, formerly the `cv` repo); copy `CV_Polarion_Expert_EN.pdf` over when the CV changes.
 
-## Design system and home page (Oct 2026 redesign)
+## Design system and home page
 
 - Palette is "Ocean Bright" (tokens in `assets/css/style.css` `:root`, documented on `colors.html`): sky-blue grounds, ice-cyan accent, one amber counterpoint (`--warm`). Button labels use `--text-on-accent`. Do not reintroduce navy `rgba(...)` literals; use the tokens.
 - Fonts are self-hosted in `assets/fonts/` (Geist, Geist Mono, variable woff2, latin subset). No Google Fonts requests.
-- `index.html` is one hero screen told in order (CSS-only, one pass, `assets/css/home.css`): the manual steps (Copy. Paste. Check out. Repeat.) are struck out, the motto "More AI, less manual work." fades in, then the intro, CTAs, stats and photos pop in. Reduced motion renders the end state. Below the hero everything is visible at once (no pinning, no scroll-jacking): "What I change" bento with proof links, client-work timeline, products grid, contact close with a pointer light. `assets/js/home.js` only does hero parallax and the card glow.
+- `index.html` (styles in `assets/css/home.css`, no page-specific JS) opens with the portrait and the motto. The At work / Off duty switch is two radio inputs plus `:has()`, so it works without JavaScript and with arrow keys. Below: illustrated tool cards, client work as native `<details>` rows, "What I change" with proof links, contact. Everything is visible without scrolling effects (no pinning, no scroll-jacking).
+- The illustrations `assets/images/home-*.svg` have their colours baked in: update them when the palette changes.
 - Content must come from the project pages (`work/*.html`, `work.html`); the page was previously cut for being all effect and little information. Keep sections content-first and re-check with a visitor read-through after changes.
 - `second-brain.html` is both the public homepage of the Google OAuth app (keep the "Details for Google users" block: purpose, scopes, Limited Use, privacy link, contact) and a shape-only visualization (`assets/js/second-brain.js`, `assets/css/second-brain.css`). Never add real contents, counts or infrastructure names to the visualization.
 - Keep copy free of em dashes (humanizer rule). Date ranges keep an en dash.

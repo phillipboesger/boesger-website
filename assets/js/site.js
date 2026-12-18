@@ -12,19 +12,24 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // Mobile menu toggle
+  // Mobile menu toggle; also closes on a link, Escape or a click outside
   if (navToggle && mobileNav) {
+    var setMenu = function (open) {
+      mobileNav.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    };
     navToggle.addEventListener("click", function () {
-      var isOpen = mobileNav.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-      navToggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+      setMenu(!mobileNav.classList.contains("is-open"));
     });
-    mobileNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mobileNav.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-        navToggle.setAttribute("aria-label", "Menü öffnen");
-      });
+    document.addEventListener("click", function (e) {
+      if (!navToggle.contains(e.target) && (!mobileNav.contains(e.target) || e.target.closest("a"))) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mobileNav.classList.contains("is-open")) {
+        setMenu(false);
+        navToggle.focus();
+      }
     });
   }
 
