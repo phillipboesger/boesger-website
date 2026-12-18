@@ -96,7 +96,7 @@ Marketing/bio copy on this site (years of experience, CV dates, stats, product s
 
 All icons/photos live in `assets/images/` (flat, no subfolders). Recommended formats: PNG or WEBP with transparent background for icons, JPEG for photos. Keep images under ~300 KB. Link card icons are displayed at `34×34 px`; work-card media icons are shown at up to `60px` tall. Non-image documents (e.g. the downloadable CV) live in `assets/documents/`.
 
-Skill-grid icons on `profile.html` are self-hosted under `assets/images/skill-*`. Keep fonts, icons and scripts local; do not reintroduce automatic third-party requests. Every page carries a CSP that blocks optional network connections and analytics. The contact form is the only external form action.
+Skill-grid icons on `profile.html` are self-hosted under `assets/images/skill-*`. Keep fonts, icons and scripts local; do not reintroduce automatic third-party requests. Every page carries a CSP that blocks third-party connections; the one exception is the Cloudflare Web Analytics script (`static.cloudflareinsights.com`, reporting to the same origin), described in `privacy.html`. The contact form is the only external form action.
 
 ## Cache-busting
 
