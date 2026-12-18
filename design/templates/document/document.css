@@ -1,7 +1,11 @@
 /* A4 documents (letter, offer, report, invoice). Day theme, printed via Chromium:
    node design/tools/render.mjs templates/document/letter.html  ->  previews/letter.pdf
    Units: mm for page geometry, pt for type (10pt body, like Word). */
-@page { size: A4; margin: 18mm 20mm 20mm 20mm; }
+@page {
+  size: A4; margin: 18mm 20mm 10mm 20mm;
+  /* Page reference under the .doc-foot, which repeats on every printed page. Language neutral. */
+  @bottom-right { content: counter(page) " / " counter(pages); vertical-align: bottom; padding-bottom: 3mm; font: 400 7pt var(--font-sans); color: var(--color-text-muted); }
+}
 html { background: var(--ocean-100); }
 body.doc {
   margin: 0;
@@ -65,6 +69,13 @@ body.doc {
 .doc-sign { margin-top: 12mm; }
 .doc-sign .line { width: 60mm; border-top: 0.5pt solid var(--color-border-strong); margin-top: 14mm; padding-top: 1.5mm; font-size: 8pt; color: var(--color-text-muted); }
 
-/* Foot: legal line, fixed to the page bottom */
+/* Foot: legal line, fixed to the page bottom and repeated on every printed page. One child = one line. */
+.doc-foot > :only-child { grid-column: 1 / -1; }
 .doc-foot { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 7pt; line-height: 1.45; color: var(--color-text-muted); border-top: 0.5pt solid var(--color-border-subtle); padding-top: 2mm; }
-@media print { .doc-foot { position: fixed; left: 0; right: 0; bottom: -12mm; } }
+/* Print: the empty table footer group repeats on every page and keeps the text clear of the fixed foot.
+   A negative bottom offset would push the foot onto the next page. */
+@media print {
+  .page { display: table; width: 100%; }
+  .page::after { content: ""; display: table-footer-group; height: 13mm; break-inside: avoid; }
+  .doc-foot { position: fixed; left: 0; right: 0; bottom: 0; }
+}
