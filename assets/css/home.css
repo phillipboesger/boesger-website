@@ -1,6 +1,7 @@
 /* Home page: portrait hero with an At work / Off duty switch, tool cards,
    client work rows, then the longer "What I change" and contact sections.
-   No script: the switch is two radios, read with :has(). */
+   The switch is two radios, read with :has(). Motion is CSS; home.js only adds
+   pointer parallax, offscreen pausing and scroll reveals. */
 
 .home-page::before {
   display: none;
@@ -187,12 +188,6 @@
   position: absolute;
   transition: opacity var(--dur-sweep), transform var(--dur-sweep) var(--ease-out);
 }
-.hm-halo {
-  width: 118%;
-  height: auto;
-  left: -9%;
-  top: -9%;
-}
 .hm-face {
   width: 65%;
   height: 65%;
@@ -203,23 +198,16 @@
   border: 5px solid var(--bg-deep);
   outline: 1px solid var(--border-strong);
 }
-.hm-face-off,
-.hm-halo-off {
+.hm-face-off {
   opacity: 0;
 }
 .hm-face-off {
   visibility: hidden;
 }
-.hm-halo-off {
-  transform: rotate(-30deg);
-}
-.hm-hero:has(#view-off:checked) :is(.hm-face-work, .hm-halo-work) {
+.hm-hero:has(#view-off:checked) .hm-face-work {
   opacity: 0;
 }
-.hm-hero:has(#view-off:checked) .hm-halo-work {
-  transform: rotate(30deg);
-}
-.hm-hero:has(#view-off:checked) :is(.hm-face-off, .hm-halo-off) {
+.hm-hero:has(#view-off:checked) .hm-face-off {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -508,31 +496,216 @@
   gap: 16px 40px;
 }
 
+/* ── Motion ──────────────────────────────────────────────────────────────── */
+/* The ring around the portrait: three contour layers turning and breathing at
+   their own speed, two dots running along one contour of each. --px/--py come
+   from home.js (pointer parallax) and are 0 without it. */
+.hm-orbit {
+  position: absolute;
+  inset: -9%;
+  transition: rotate var(--dur-sweep) var(--ease-out);
+}
+.hm-hero:has(#view-off:checked) .hm-orbit {
+  rotate: 60deg;
+}
+.hm-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  translate: calc(var(--px, 0) * var(--depth) * 1px) calc(var(--py, 0) * var(--depth) * 1px);
+  transition: translate 0.5s var(--ease-out);
+  animation:
+    hm-turn var(--turn) linear infinite,
+    hm-breathe var(--breath) ease-in-out infinite alternate;
+}
+.hm-layer-1 { --depth: 5; --turn: 48s; --breath: 3.2s; }
+.hm-layer-2 { --depth: 10; --turn: 62s; --breath: 4.3s; animation-direction: reverse, alternate-reverse; }
+.hm-layer-3 { --depth: 16; --turn: 90s; --breath: 5.4s; }
+.hm-portrait .hm-layer :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hm-runner {
+  display: none;
+  fill: var(--accent);
+  offset-rotate: 0deg;
+  animation: hm-run var(--lap) linear infinite;
+}
+.hm-runner .hm-core {
+  fill: #fff;
+}
+@supports (offset-path: path("M0 0L1 1")) {
+  .hm-runner { display: inline; }
+}
+.hm-layer-1 .hm-runner { --lap: 14s; }
+.hm-layer-2 .hm-runner { --lap: 19s; animation-direction: reverse; }
+.hm-layer-3 .hm-runner { --lap: 24s; }
+.hm-runner-a { --at: 12%; offset-distance: var(--at); }
+.hm-runner-b { --at: 61%; offset-distance: var(--at); }
+.hm-layer-1 .hm-runner {
+  offset-path: path("M549,320 553,335 554,351 553,366 548,381 541,395 532,408 520,419 507,428 493,436 479,442 465,447 451,451 438,454 425,457 414,460 403,464 393,468 383,473 374,478 364,484 354,491 343,497 332,504 320,510 307,515 294,518 280,521 266,522 252,521 238,518 224,514 211,508 199,501 188,492 178,482 169,471 161,460 153,448 147,436 142,423 137,410 134,397 131,384 129,371 129,358 129,345 130,332 131,320 134,308 137,296 141,284 146,273 151,263 156,252 161,242 166,231 172,221 177,210 182,199 188,188 194,177 201,165 208,153 217,141 226,130 237,119 249,110 262,102 275,96 290,92 305,91 320,92 335,95 349,101 362,109 374,119 384,130 394,142 401,155 408,167 414,179 420,190 426,200 432,208 438,216 446,223 455,230 465,236 476,243 487,251 500,259 512,269 523,280 534,292 543,305Z");
+}
+.hm-layer-2 .hm-runner {
+  offset-path: path("M562,320 560,336 556,351 551,366 544,380 536,393 527,406 516,417 506,427 494,436 483,445 472,453 461,461 450,469 440,476 430,485 420,494 410,503 400,513 389,524 377,534 365,545 351,555 336,564 320,571 303,576 286,579 268,579 251,576 235,571 219,563 206,552 194,539 183,524 175,509 169,492 164,476 161,460 158,444 156,430 154,416 151,403 148,391 144,380 138,369 131,358 124,346 116,333 108,320 100,306 93,290 88,274 84,257 82,239 83,222 87,205 93,189 102,174 113,161 126,150 141,141 156,133 172,127 189,123 205,121 221,119 236,118 251,118 266,118 280,118 293,117 307,117 320,117 333,116 347,116 361,116 375,116 389,117 403,120 417,123 432,127 445,132 459,139 472,147 485,155 496,165 507,176 518,188 527,200 536,214 543,228 549,242 555,257 559,273 561,288 562,304Z");
+}
+.hm-layer-3 .hm-runner {
+  offset-path: path("M539,320 539,334 540,349 541,364 543,380 544,396 545,413 545,431 543,449 540,467 534,485 527,501 517,517 506,532 492,545 477,556 461,565 444,572 426,577 408,580 390,581 372,581 354,580 337,578 320,575 304,571 288,567 272,562 257,556 242,550 227,544 213,537 199,529 186,521 173,511 161,502 149,491 138,480 127,468 116,456 107,443 97,430 88,416 80,401 72,386 65,371 58,354 53,337 49,320 46,302 45,284 45,265 48,247 53,229 60,212 69,196 80,181 93,168 107,157 123,147 139,139 156,133 173,128 189,124 205,121 220,118 235,115 249,112 263,108 277,103 291,98 305,91 320,85 336,78 353,71 371,66 389,61 409,59 428,58 448,60 467,66 485,73 501,84 515,97 527,113 537,130 544,148 548,168 550,187 551,206 550,225 548,243 545,260 543,276 541,291 539,306Z");
+}
+.hm-face {
+  translate: calc(var(--px, 0) * -4px) calc(var(--py, 0) * -4px);
+}
+@keyframes hm-turn {
+  to { rotate: 360deg; }
+}
+@keyframes hm-breathe {
+  from { scale: 0.975; }
+  to { scale: 1.035; }
+}
+@keyframes hm-run {
+  from { offset-distance: var(--at); }
+  to { offset-distance: calc(var(--at) + 100%); }
+}
+
+/* Illustrations and cards */
+.hm-art-mcp img {
+  animation: hm-drift 7s ease-in-out infinite alternate;
+}
+.hm-art-docker img {
+  animation: hm-float 4.5s ease-in-out infinite alternate;
+}
+.hm-art-hub img {
+  animation: hm-turn 50s linear infinite;
+}
+.hm-mark::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--accent);
+  border-radius: 26%;
+  animation: hm-ping 3.2s ease-out infinite;
+}
+@keyframes hm-drift {
+  from { translate: -53% -50%; }
+  to { translate: -47% -50%; }
+}
+@keyframes hm-float {
+  from { translate: -50% -46%; }
+  to { translate: -50% -54%; }
+}
+@keyframes hm-ping {
+  from { opacity: 0.7; scale: 1; }
+  70%, to { opacity: 0; scale: 1.6; }
+}
+.is-offscreen,
+.is-offscreen * ,
+.is-offscreen *::after,
+.is-offscreen *::before {
+  animation-play-state: paused !important;
+}
+.hm-tool,
+.hm-extra,
+.hm-card {
+  transition: transform var(--dur-slow) var(--ease-out), border-color var(--dur-base), box-shadow var(--dur-slow);
+}
+.hm-tool:hover,
+.hm-extra:hover,
+.hm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.hm-card:hover {
+  border-color: var(--border-strong);
+}
+.hm-tool h3 .hm-ico,
+.hm-extra > .hm-ico,
+.hm-link .hm-ico {
+  transition: translate var(--dur-base) var(--ease-out);
+}
+.hm-tool:hover h3 .hm-ico,
+.hm-extra:hover > .hm-ico,
+.hm-link:hover .hm-ico {
+  translate: 4px 0;
+}
+
+/* Scroll reveal: home.js adds these classes, only to what starts below the fold */
+.home-page .hm-wait {
+  opacity: 0;
+  translate: 0 24px;
+}
+.home-page .hm-wait.hm-in {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out);
+  transition-delay: var(--delay, 0s);
+}
+@media print {
+  .home-page .hm-wait {
+    opacity: 1;
+    translate: none;
+  }
+}
+
 /* ── Contact ─────────────────────────────────────────────────────────────── */
 .hm-contact {
-  padding: 48px 0;
+  padding: 20px 0 8px;
 }
 .hm-close {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 24px 32px;
+  gap: 12px 32px;
+}
+.hm-close > div:first-child {
+  flex: 1 1 420px;
 }
 .home-page .hm-close h2 {
-  font-size: 30px;
+  font-size: 24px;
   letter-spacing: -0.03em;
 }
 .hm-close p {
-  margin-top: 8px;
-  max-width: 46ch;
   color: var(--text-muted);
+  font-size: 14px;
 }
 .hm-close .hm-actions {
+  gap: 4px 24px;
   margin-top: 0;
 }
+.home-page .hm-close .hm-actions .btn {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 15px;
+}
 .hm-contact .ask-ai-inline {
-  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin-top: 8px;
+  padding-top: 4px;
+}
+.hm-contact .ask-ai-inline-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+}
+.hm-contact .ask-ai-buttons {
+  gap: 0 18px;
+}
+.hm-contact .ai-pill {
+  gap: 6px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+}
+.hm-contact .ai-pill img {
+  width: 14px;
+  height: 14px;
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
@@ -594,9 +767,11 @@
   }
 }
 @media (max-width: 640px) {
-  .home-page h2,
-  .home-page .hm-close h2 {
+  .home-page h2 {
     font-size: 27px;
+  }
+  .home-page .hm-close h2 {
+    font-size: 22px;
   }
   .hm-split {
     padding-top: 40px;
@@ -632,9 +807,14 @@
     margin-top: -14px;
   }
   .hm-band,
-  .hm-block,
-  .hm-contact {
+  .hm-block {
     padding: 40px 0;
+  }
+  .hm-contact {
+    padding: 20px 0 8px;
+  }
+  .hm-close .hm-actions {
+    gap: 4px 20px;
   }
   .hm-heading {
     margin-bottom: 22px;
@@ -655,11 +835,22 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hm-portrait img,
-  .hm-art img,
-  .home-page .btn {
-    transition: none;
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
+    animation: none !important;
+    transition: none !important;
   }
+  .hm-layer,
+  .hm-face {
+    translate: none;
+  }
+  .hm-mark::after {
+    display: none;
+  }
+  .hm-tool:hover,
+  .hm-extra:hover,
+  .hm-card:hover,
   .hm-tool:hover .hm-art img,
   .home-page .btn:hover {
     transform: none;

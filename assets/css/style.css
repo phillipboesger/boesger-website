@@ -2664,17 +2664,27 @@ a:hover {
   font-weight: 600;
 }
 
-/* ── Footer (brand, links, legal) ────────────────────────────────────────── */
+/* ── Footer (brand, links, legal): two slim rows ─────────────────────────── */
 .site-footer-main.footer-columns {
   align-items: center;
-  gap: 8px 32px;
-  padding-top: 24px;
-  padding-bottom: 16px;
+  gap: 0 24px;
+  padding-top: 4px;
+  padding-bottom: 4px;
 }
 .footer-col {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+.footer-col:first-child {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.footer-col .brand-logo {
+  height: 26px;
+  width: auto;
 }
 .footer-col-label {
   position: absolute;
@@ -2686,16 +2696,16 @@ a:hover {
 }
 .footer-pill-row {
   display: flex;
-  gap: 0 28px;
+  gap: 0 20px;
   flex-wrap: wrap;
 }
 .footer-pill-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 32px;
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   transition: color var(--dur-base);
 }
@@ -2705,6 +2715,13 @@ a:hover {
 }
 .footer-pill-link img {
   display: none;
+}
+.site-footer-internal-inner {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+.footer-legal-link {
+  min-height: 32px;
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
