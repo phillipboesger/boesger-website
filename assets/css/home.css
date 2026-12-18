@@ -207,6 +207,9 @@
 .hm-halo-off {
   opacity: 0;
 }
+.hm-face-off {
+  visibility: hidden;
+}
 .hm-halo-off {
   transform: rotate(-30deg);
 }
@@ -218,6 +221,7 @@
 }
 .hm-hero:has(#view-off:checked) :is(.hm-face-off, .hm-halo-off) {
   opacity: 1;
+  visibility: visible;
   transform: none;
 }
 .hm-seg {
