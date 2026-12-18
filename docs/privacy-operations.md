@@ -2,7 +2,7 @@
 
 ## Static sites
 
-The website CSP blocks optional analytics, fetch connections, frames and remote assets. Keep fonts, images and scripts local. Do not add tracking or remote widgets without reviewing the consent design and privacy notice. Legal pages are visible without JavaScript. Product documentation sites link to the shared notices, whose scope explicitly includes them.
+The website CSP allows one analytics script, Cloudflare Web Analytics (injected by Cloudflare on the proxied sites, reporting to the same-origin `/cdn-cgi/rum`), and blocks other third-party connections, frames and remote assets. Keep fonts, images and scripts local. Do not add tracking or remote widgets without reviewing the consent design and privacy notice. Legal pages are visible without JavaScript. Product documentation sites link to the shared notices, whose scope explicitly includes them.
 
 ## Contact form
 
