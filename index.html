@@ -96,8 +96,8 @@
     />
     <title>Phillip Bösger | Bösger Digital</title>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link href="assets/css/style.css?v=20261218a" rel="stylesheet" />
-    <link href="assets/css/home.css?v=20261218a" rel="stylesheet" />
+    <link href="assets/css/style.css?v=20261218b" rel="stylesheet" />
+    <link href="assets/css/home.css?v=20261218b" rel="stylesheet" />
   </head>
   <body class="home-page">
     <a class="hm-skip" href="#main">Skip to content</a>
@@ -172,8 +172,20 @@
 
             <div class="hm-profile">
               <div class="hm-portrait">
-                <img class="hm-halo hm-halo-work" src="assets/images/home-halo.svg" alt="" width="640" height="640" />
-                <img class="hm-halo hm-halo-off" src="assets/images/home-halo.svg" alt="" width="640" height="640" />
+                <div class="hm-orbit" aria-hidden="true">
+                  <div class="hm-layer hm-layer-1">
+                    <img src="assets/images/home-halo-1.svg" alt="" width="640" height="640" />
+                    <svg viewBox="0 0 640 640" aria-hidden="true"><g class="hm-runner hm-runner-a"><circle r="11" opacity="0.16" /><circle r="4.2" /><circle class="hm-core" r="1.8" /></g><g class="hm-runner hm-runner-b"><circle r="11" opacity="0.16" /><circle r="4.2" /><circle class="hm-core" r="1.8" /></g></svg>
+                  </div>
+                  <div class="hm-layer hm-layer-2">
+                    <img src="assets/images/home-halo-2.svg" alt="" width="640" height="640" />
+                    <svg viewBox="0 0 640 640" aria-hidden="true"><g class="hm-runner hm-runner-a"><circle r="11" opacity="0.16" /><circle r="4.2" /><circle class="hm-core" r="1.8" /></g><g class="hm-runner hm-runner-b"><circle r="11" opacity="0.16" /><circle r="4.2" /><circle class="hm-core" r="1.8" /></g></svg>
+                  </div>
+                  <div class="hm-layer hm-layer-3">
+                    <img src="assets/images/home-halo-3.svg" alt="" width="640" height="640" />
+                    <svg viewBox="0 0 640 640" aria-hidden="true"><g class="hm-runner hm-runner-a"><circle r="11" opacity="0.16" /><circle r="4.2" /><circle class="hm-core" r="1.8" /></g><g class="hm-runner hm-runner-b"><circle r="11" opacity="0.16" /><circle r="4.2" /><circle class="hm-core" r="1.8" /></g></svg>
+                  </div>
+                </div>
                 <img class="hm-face hm-face-work" src="assets/images/about-image.webp" alt="Phillip Bösger" width="640" height="800" />
                 <img class="hm-face hm-face-off" src="assets/images/off-duty.webp" alt="Phillip Bösger off duty" width="640" height="800" />
               </div>
@@ -408,7 +420,8 @@
       </footer>
     </div>
 
-    <script src="assets/js/site.js?v=20261218a"></script>
+    <script src="assets/js/site.js?v=20261218b"></script>
+    <script src="assets/js/home.js?v=20261218b"></script>
     <script>
       document.querySelectorAll(".footer-year").forEach(function (el) {
         el.textContent = new Date().getFullYear();
