@@ -26,7 +26,6 @@
     <meta name="twitter:title" content="AI Enablement for Engineering &amp; Polarion | Phillip Bösger" />
     <meta name="twitter:description" content="Phillip Bösger enables AI workflows for engineering and Polarion teams, using practical agents, MCP, and developer automation." />
     <meta name="twitter:image" content="https://boesger.com/assets/images/og-card.png" />
-    <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hm-hero-settled");</script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -97,13 +96,11 @@
     />
     <title>Phillip Bösger | Bösger Digital</title>
     <link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link href="assets/css/style.css?v=20261122b" rel="stylesheet" />
-    <link href="assets/css/home.css?v=20261211b" rel="stylesheet" />
-    <script>document.documentElement.classList.add("js")</script>
+    <link href="assets/css/style.css?v=20261218a" rel="stylesheet" />
+    <link href="assets/css/home.css?v=20261218a" rel="stylesheet" />
   </head>
-  <body>
-    <canvas id="network-canvas"></canvas>
-
+  <body class="home-page">
+    <a class="hm-skip" href="#main">Skip to content</a>
     <div class="page">
       <!-- Header / nav -->
       <header class="site-header" id="site-header">
@@ -117,14 +114,14 @@
           </a>
 
           <nav class="site-nav" aria-label="Hauptnavigation">
-            <a href="index.html" class="nav-pill is-active">Home</a>
             <a href="profile.html" class="nav-pill">Profile</a>
-            <a href="work.html" class="nav-pill">Projects</a>
+            <a href="#projects" class="nav-pill">Projects</a>
+            <a href="#work" class="nav-pill">Client work</a>
             <a href="blog.html" class="nav-pill">Blog</a>
           </nav>
 
           <div class="nav-cta">
-            <a href="contact.html" class="btn btn-primary btn-sm">Get in touch</a>
+            <a href="contact.html" class="btn btn-secondary btn-sm">Get in touch <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
             <button
               class="nav-toggle"
               id="nav-toggle"
@@ -140,193 +137,216 @@
           </div>
         </div>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
-          <a href="index.html" class="nav-pill is-active">Home</a>
           <a href="profile.html" class="nav-pill">Profile</a>
-          <a href="work.html" class="nav-pill">Projects</a>
+          <a href="#projects" class="nav-pill">Projects</a>
+          <a href="#work" class="nav-pill">Client work</a>
           <a href="blog.html" class="nav-pill">Blog</a>
+          <a href="contact.html" class="nav-pill">Get in touch</a>
         </nav>
       </header>
 
-      <main>
-        <!-- Split hero: both sides readable at once -->
+      <main id="main">
         <section class="hm-hero" id="top" aria-label="Introduction">
-          <div class="hm-lead">
-            <div class="hm-swap">
-              <div class="hm-swap-a" aria-hidden="true">
-                <p class="hm-label hm-label-l">By hand</p>
-                <ol class="hm-old">
-                  <li style="--i:0"><span>Copy.</span></li>
-                  <li style="--i:1"><span>Paste.</span></li>
-                  <li style="--i:2"><span>Check out.</span></li>
-                  <li style="--i:3"><span>Repeat.</span></li>
-                </ol>
+          <div class="container hm-split">
+            <div class="hm-intro">
+              <div class="hm-view hm-view-work">
+                <p class="hm-eyebrow">Phillip Bösger · Freelance developer</p>
+                <h1>More AI,<br /><em>less manual work.</em></h1>
+                <p class="hm-lead">I build Polarion extensions and AI agents, and coach developers on the tickets they work on every day.</p>
+                <div class="hm-actions">
+                  <a href="contact.html" class="btn btn-primary btn-lg">Start a project <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+                  <a href="#projects" class="hm-link">See my work <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+                </div>
+                <p class="hm-available">Available from January 2027</p>
               </div>
-              <div class="hm-swap-b">
-                <p class="hm-label hm-label-r">With my tools</p>
-                <h1>More AI,<br />less manual work.</h1>
+              <div class="hm-view hm-view-off">
+                <p class="hm-eyebrow">Phillip Bösger · Off duty</p>
+                <h2 class="hm-title">One backpack.<br /><em>That is it.</em></h2>
+                <p class="hm-lead">I live out of a backpack. Most of my travels have been through Europe and Southeast Asia. I take photos of whatever catches my eye.</p>
+                <div class="hm-actions">
+                  <a href="https://photography.boesger.com" class="btn btn-primary btn-lg">My photography <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+                  <a href="profile.html#about" class="hm-link">About me <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="hm-intro">
-            <p class="hm-sub hm-pop" style="--p:0">
-              I'm <strong>Phillip Bösger</strong>. Polarion is my main focus: 8 years from Siemens enterprise to startup, where requirements management meets technical execution. On top of that I build with AI, with agents, MCP and automation that take the manual work off your team. I consult, I build, and I build fast.
-            </p>
-            <div class="hm-ctas hm-pop" style="--p:1">
-              <a href="contact.html" class="btn btn-primary btn-lg">Start a project</a>
-              <a href="#change" class="btn btn-secondary btn-lg">What I change</a>
-            </div>
-            <dl class="hm-stats hm-pop" style="--p:2">
-              <div><dt>8+ yrs</dt><dd>with Polarion ALM</dd></div>
-              <div><dt>3+</dt><dd>open-source tools</dd></div>
-              <div><dt class="hm-warm">01/2027</dt><dd>available from</dd></div>
-            </dl>
-          </div>
-
-          <div class="hm-depth" aria-hidden="true">
-            <div class="hm-plane hm-plane-mid" data-depth="0.5">
-              <figure class="hm-photo hm-photo-a hm-pop-photo" style="--p:3">
-                <img src="assets/images/about-image.webp" alt="" width="640" height="800" />
-                <figcaption>In focus</figcaption>
-              </figure>
-            </div>
-            <div class="hm-plane hm-plane-mid2" data-depth="0.8">
-              <figure class="hm-photo hm-photo-b hm-pop-photo" style="--p:4">
-                <img src="assets/images/off-duty.webp" alt="" width="640" height="800" />
-                <figcaption>Off duty</figcaption>
-              </figure>
+            <div class="hm-profile">
+              <div class="hm-portrait">
+                <img class="hm-halo hm-halo-work" src="assets/images/home-halo.svg" alt="" width="640" height="640" />
+                <img class="hm-halo hm-halo-off" src="assets/images/home-halo.svg" alt="" width="640" height="640" />
+                <img class="hm-face hm-face-work" src="assets/images/about-image.webp" alt="Phillip Bösger" width="640" height="800" />
+                <img class="hm-face hm-face-off" src="assets/images/off-duty.webp" alt="Phillip Bösger off duty" width="640" height="800" />
+              </div>
+              <fieldset class="hm-seg">
+                <legend class="hm-sr">Portrait and introduction</legend>
+                <input type="radio" name="hm-view" id="view-work" class="hm-sr" checked />
+                <label for="view-work"><svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></svg>At work</label>
+                <input type="radio" name="hm-view" id="view-off" class="hm-sr" />
+                <label for="view-off"><svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></svg>Off duty</label>
+              </fieldset>
             </div>
           </div>
         </section>
 
-        <section class="hm-change" id="change" aria-labelledby="change-h">
-          <div class="hm-sec-head" data-reveal>
-            <h2 id="change-h">What I change</h2>
-            <p>Less manual work comes from how a team works, not from one tool. Four things I do, with the proof next to each.</p>
-          </div>
-          <div class="hm-bento">
-            <article class="hm-card hm-card-wide" data-glow data-reveal>
-              <p class="hm-kicker">Main focus</p>
-              <h3>Polarion, from spec to production</h3>
-              <p>Custom extensions in Java, REST, Velocity and workflow scripts, with CI/CD and automated release documentation.</p>
-              <ul>
-                <li>Plugins for Polarion ALM, including the avaAssistant AI plugin at avasis</li>
-                <li>Containerized setups so a fresh Polarion runs in minutes: <a href="https://polarion-docker.boesger.com/">Polarion Docker</a></li>
-              </ul>
-            </article>
-            <article class="hm-card" data-glow data-reveal>
-              <p class="hm-kicker">AI agents &amp; MCP</p>
-              <h3>Agents that work on real Polarion data</h3>
-              <p>No more copying work items into a chat and the answer back.</p>
-              <ul>
-                <li><a href="https://polarion-mcp.boesger.com/">Polarion MCP Server</a>: 304 REST operations, works with Claude, ChatGPT, Copilot and more, MIT license</li>
-              </ul>
-            </article>
-            <article class="hm-card" data-glow data-reveal>
-              <p class="hm-kicker">AI enablement</p>
-              <h3>Teams that use AI properly</h3>
-              <p>Coaching on real tickets, not slideware.</p>
-              <ul>
-                <li><a href="work/ai-enablement-hub.html">AI Enablement Hub</a>: 6+ coaching modules, access on request</li>
-                <li>On-the-job coaching for Polarion plugin developers at avasis</li>
-                <li>An AI-assisted coding course for StackFuel, built around OpenAI Codex</li>
-              </ul>
-            </article>
-            <article class="hm-card" data-glow data-reveal>
-              <p class="hm-kicker">Sharing</p>
-              <h3>What works goes into the open</h3>
-              <p>Tools, guides and write-ups that other teams can reuse.</p>
-              <ul>
-                <li><a href="https://polarion.boesger.com" target="_blank" rel="noopener">Polarion &amp; AI blog</a>: tips, customizations, agent experiments</li>
-                <li>Open-source tools on <a href="https://github.com/phillipboesger" target="_blank" rel="noopener">GitHub</a></li>
-              </ul>
-            </article>
-            <article class="hm-card hm-card-band" data-glow data-reveal>
-              <div>
-                <p class="hm-kicker">A digital colleague</p>
-                <h3>Always three steps ahead</h3>
-              </div>
-              <p>I'm building my own, and it takes work off my plate: programming, documentation, tests. It is the team I don't have to hire. I feed it my knowledge, ideas and experience, so it never outgrows me and I keep the time to research and keep learning. I don't stand still. <a href="second-brain.html">Second Brain</a></p>
-            </article>
-          </div>
-        </section>
-
-        <section class="hm-work" id="work" aria-labelledby="ledger-h">
-          <div class="hm-work-head" data-reveal>
-            <h2 id="ledger-h">Recent client work</h2>
-            <p>Freelance since January 2026: Polarion development, AI enablement and AI training for clients.</p>
-          </div>
-          <ol class="hm-work-track">
-            <li data-glow data-reveal>
-              <p class="hm-when">10/2026 – 12/2026<br />Course author</p>
-              <div>
-                <p class="hm-who">StackFuel GmbH · Berlin <span class="hm-status">Completed</span></p>
-                <h3>AI-assisted coding course</h3>
-                <p>A self-paced online course that teaches technical B2B teams to code with AI agents: lessons, hands-on exercises and knowledge checks for OpenAI Codex.</p>
-                <p class="hm-tags">AI coding · OpenAI Codex · Training</p>
-              </div>
-            </li>
-            <li data-glow data-reveal>
-              <p class="hm-when">05/2026 – 06/2026<br />Coach &amp; trainer</p>
-              <div>
-                <p class="hm-who">avasis solutions GmbH <span class="hm-status">Completed</span></p>
-                <h3>AI enablement &amp; coaching</h3>
-                <p>On-the-job coaching for Polarion plugin developers in AI-assisted development across the lifecycle: concept, root-cause analysis, MCP-based implementation, documentation and tests.</p>
-                <p class="hm-tags">AI enablement · Coaching · MCP · <a href="work/ai-enablement-hub.html">Material on the AI Enablement Hub</a></p>
-              </div>
-            </li>
-            <li data-glow data-reveal>
-              <p class="hm-when">01/2026 – present<br />Developer</p>
-              <div>
-                <p class="hm-who">avasis solutions GmbH <span class="hm-status is-live">Ongoing</span></p>
-                <h3>Polarion plugin development</h3>
-                <p>Custom Polarion extensions from spec to production: Java, REST, Velocity and workflow scripts, CI/CD with automated release documentation, plus the avaAssistant AI plugin.</p>
-                <p class="hm-tags">Polarion · Java · CI/CD</p>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <section class="hm-projects" id="projects" aria-labelledby="more-h">
-          <div class="hm-sec-head" data-reveal>
-            <h2 id="more-h">Products &amp; tools</h2>
-            <p>What I ship besides client work. Most of it is open source, and everything lives on the projects page.</p>
-          </div>
-          <div class="hm-tools">
-            <a class="hm-card" href="https://www.avasis.biz/de/events/digital-blink-avacopilot-23-4-26" target="_blank" rel="noopener" data-glow data-reveal>
-              <p class="hm-kicker">Available</p>
-              <h3>avaAssistant</h3>
+        <section class="hm-band" id="projects" aria-labelledby="tools-h">
+          <div class="container">
+            <div class="hm-heading">
+              <h2 id="tools-h">Tools I build</h2>
+              <a href="work.html" class="hm-link">All projects <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+            </div>
+            <div class="hm-tools">
+              <a class="hm-tool" href="https://polarion-mcp.boesger.com/">
+                <div class="hm-art hm-art-mcp">
+                  <img src="assets/images/home-mcp.svg" alt="" width="720" height="240" />
+                  <span class="hm-mark" aria-hidden="true">p</span>
+                </div>
+                <div class="hm-tool-body">
+                  <h3>Polarion MCP Server <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></h3>
+                  <p>Find requirements and check test coverage from your AI assistant.</p>
+                  <p class="hm-meta">Open source · 304 REST operations</p>
+                </div>
+              </a>
+              <a class="hm-tool" href="https://polarion-docker.boesger.com/">
+                <div class="hm-art hm-art-docker">
+                  <img src="assets/images/home-docker.svg" alt="" width="600" height="510" />
+                </div>
+                <div class="hm-tool-body">
+                  <h3>Polarion Docker <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></h3>
+                  <p>Run Polarion on your laptop with a debugger and a local inbox.</p>
+                  <p class="hm-meta">Open source · macOS, Windows and Linux</p>
+                </div>
+              </a>
+              <a class="hm-tool" href="work/ai-enablement-hub.html">
+                <div class="hm-art hm-art-hub">
+                  <img src="assets/images/home-halo.svg" alt="" width="640" height="640" />
+                  <svg class="hm-cap" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg>
+                </div>
+                <div class="hm-tool-body">
+                  <h3>AI Enablement Hub <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></h3>
+                  <p>Explore the material I use to coach developers. Access on request.</p>
+                  <p class="hm-meta">6+ coaching modules</p>
+                </div>
+              </a>
+            </div>
+            <a class="hm-extra" href="https://www.avasis.biz/de/events/digital-blink-avacopilot-23-4-26" target="_blank" rel="noopener">
+              <h3>avaAssistant <span class="hm-status">Available</span></h3>
               <p>An AI assistant for Polarion that turns repetitive ALM work into conversational, automated workflows.</p>
-              <span class="hm-more">Learn more</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg>
             </a>
-            <a class="hm-card" href="https://polarion-mcp.boesger.com/" data-glow data-reveal>
-              <p class="hm-kicker">Open source</p>
-              <h3>Polarion MCP Server</h3>
-              <p>Connects GitHub Copilot, Claude and other AI clients to your Polarion work items. 304 REST operations.</p>
-              <span class="hm-more">Learn more</span>
-            </a>
-            <a class="hm-card" href="https://polarion-docker.boesger.com/" data-glow data-reveal>
-              <p class="hm-kicker">Open source</p>
-              <h3>Polarion Docker</h3>
-              <p>A Dockerfile and scripts that containerize a fresh Polarion install on macOS, Windows and Linux.</p>
-              <span class="hm-more">Learn more</span>
-            </a>
-          </div>
-          <div class="hm-projects-links" data-reveal>
-            <a href="work.html" class="btn btn-primary btn-lg">All projects</a>
-            <a href="https://github.com/phillipboesger" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">GitHub</a>
-            <a href="https://polarion.boesger.com" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Polarion blog</a>
+            <div class="hm-shipped">
+              <p>What I ship besides client work. Most of it is open source.</p>
+              <a href="https://github.com/phillipboesger" target="_blank" rel="noopener" class="hm-link">GitHub <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+              <a href="https://polarion.boesger.com" target="_blank" rel="noopener" class="hm-link">Polarion blog <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+            </div>
           </div>
         </section>
 
-        <section class="hm-contact" id="contact" aria-labelledby="contact-h" data-spot>
-          <h2 id="contact-h" data-reveal>Polarion consulting, AI enablement or a full-stack build</h2>
-          <p>Tell me where your team is losing time.</p>
-          <div class="hm-ctas">
-            <a href="https://calendly.com/phillip-boesger/30min" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Book a call</a>
-            <a href="mailto:digital@boesger.com" class="btn btn-secondary btn-lg">Send an email</a>
-            <a href="https://www.linkedin.com/in/phillip-boesger-90691215a/" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">LinkedIn</a>
+        <section class="hm-block" id="work" aria-labelledby="client-h">
+          <div class="container hm-divided">
+            <div>
+              <h2 id="client-h">Client work</h2>
+              <p>8+ years with Polarion ALM, from Siemens to startup.</p>
+              <p>Freelance since January 2026: Polarion development, AI enablement and AI training for clients.</p>
+              <a href="profile.html#cv" class="hm-link">View my CV <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+            </div>
+            <div class="hm-rows">
+              <details class="hm-row">
+                <summary><span><small>StackFuel GmbH · Oct to Dec 2026</small>AI-assisted coding course</span></summary>
+                <p>I wrote a self-paced online course that teaches technical B2B teams to code with AI agents: lessons, hands-on exercises and knowledge checks for OpenAI Codex.</p>
+                <p class="hm-meta">Course author · Berlin · Completed · AI coding · OpenAI Codex · Training</p>
+              </details>
+              <details class="hm-row">
+                <summary><span><small>avasis solutions GmbH · May to Jun 2026</small>AI coaching for developers</span></summary>
+                <p>I coached Polarion plugin developers on the job in AI-assisted development across the lifecycle: concept, root-cause analysis, MCP-based implementation, documentation and tests.</p>
+                <p class="hm-meta">Coach &amp; trainer · Completed · AI enablement · Coaching · MCP · <a href="work/ai-enablement-hub.html">Material on the AI Enablement Hub</a></p>
+              </details>
+              <details class="hm-row">
+                <summary><span><small>avasis solutions GmbH · Since Jan 2026</small>Polarion plugin development</span></summary>
+                <p>I build custom Polarion extensions from spec to production: Java, REST, Velocity and workflow scripts, CI/CD with automated release documentation, plus the avaAssistant AI plugin.</p>
+                <p class="hm-meta">Developer · Ongoing · Polarion · Java · CI/CD</p>
+              </details>
+            </div>
           </div>
+        </section>
+
+        <section class="hm-band" id="change" aria-labelledby="change-h">
+          <div class="container">
+            <div class="hm-divided hm-about">
+              <div>
+                <h2 id="change-h">What I change</h2>
+                <p>Less manual work comes from how a team works, not from one tool. Four things I do, with the proof next to each.</p>
+                <p class="hm-byhand">By hand: <s>Copy.</s> <s>Paste.</s> <s>Check out.</s> <s>Repeat.</s></p>
+              </div>
+              <div>
+                <p>I'm <strong>Phillip Bösger</strong>. Polarion is my main focus: 8 years from Siemens enterprise to startup, where requirements management meets technical execution. On top of that I build with AI, with agents, MCP and automation that take the manual work off your team. I consult, I build, and I build fast.</p>
+                <dl class="hm-stats">
+                  <div><dt>8+ yrs</dt><dd>with Polarion ALM</dd></div>
+                  <div><dt>3+</dt><dd>open-source tools</dd></div>
+                  <div><dt>01/2027</dt><dd>available from</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="hm-cards">
+              <article class="hm-card">
+                <p class="hm-eyebrow">Main focus</p>
+                <h3>Polarion, from spec to production</h3>
+                <p>Custom extensions in Java, REST, Velocity and workflow scripts, with CI/CD and automated release documentation.</p>
+                <ul>
+                  <li>Plugins for Polarion ALM, including the avaAssistant AI plugin at avasis</li>
+                  <li>Containerized setups so a fresh Polarion runs in minutes: <a href="https://polarion-docker.boesger.com/">Polarion Docker</a></li>
+                </ul>
+              </article>
+              <article class="hm-card">
+                <p class="hm-eyebrow">AI agents &amp; MCP</p>
+                <h3>Agents that work on real Polarion data</h3>
+                <p>No more copying work items into a chat and the answer back.</p>
+                <ul>
+                  <li><a href="https://polarion-mcp.boesger.com/">Polarion MCP Server</a>: 304 REST operations, works with Claude, ChatGPT, Copilot and more, MIT license</li>
+                </ul>
+              </article>
+              <article class="hm-card">
+                <p class="hm-eyebrow">AI enablement</p>
+                <h3>Teams that use AI properly</h3>
+                <p>Coaching on real tickets, not slideware.</p>
+                <ul>
+                  <li><a href="work/ai-enablement-hub.html">AI Enablement Hub</a>: 6+ coaching modules, access on request</li>
+                  <li>On-the-job coaching for Polarion plugin developers at avasis</li>
+                  <li>An AI-assisted coding course for StackFuel, built around OpenAI Codex</li>
+                </ul>
+              </article>
+              <article class="hm-card">
+                <p class="hm-eyebrow">Sharing</p>
+                <h3>What works goes into the open</h3>
+                <p>Tools, guides and write-ups that other teams can reuse.</p>
+                <ul>
+                  <li><a href="https://polarion.boesger.com" target="_blank" rel="noopener">Polarion &amp; AI blog</a>: tips, customizations, agent experiments</li>
+                  <li>Open-source tools on <a href="https://github.com/phillipboesger" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+              </article>
+              <article class="hm-card hm-card-wide">
+                <div>
+                  <p class="hm-eyebrow">A digital colleague</p>
+                  <h3>Always three steps ahead</h3>
+                </div>
+                <p>I'm building my own, and it takes work off my plate: programming, documentation, tests. It is the team I don't have to hire. I feed it my knowledge, ideas and experience, so it never outgrows me and I keep the time to research and keep learning. I don't stand still. <a href="second-brain.html">Second Brain</a></p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="hm-contact" id="contact" aria-labelledby="contact-h">
+          <div class="container">
+            <div class="hm-close">
+              <div>
+                <h2 id="contact-h">Tell me about your project</h2>
+                <p>Polarion consulting, AI enablement or a full-stack build. Tell me where your team is losing time.</p>
+              </div>
+              <div class="hm-actions">
+                <a href="https://calendly.com/phillip-boesger/30min" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Book a call <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+                <a href="mailto:digital@boesger.com" class="hm-link">digital@boesger.com</a>
+                <a href="https://www.linkedin.com/in/phillip-boesger-90691215a/" target="_blank" rel="noopener" class="hm-link">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" class="hm-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+              </div>
+            </div>
           <div class="ask-ai-inline">
                 <p class="ask-ai-inline-label">Or ask an AI about me. The prompt is ready:</p>
                 <div class="ask-ai-buttons">
@@ -340,6 +360,7 @@
                     <img src="assets/images/ai-gemini.png" alt="" />Gemini</a>
                 </div>
               </div>
+          </div>
         </section>
       </main>
 
@@ -359,6 +380,8 @@
           <div class="footer-col">
             <p class="footer-col-label">Elsewhere</p>
             <div class="footer-pill-row">
+              <a href="https://polarion-mcp.boesger.com/" class="footer-pill-link">Polarion MCP</a>
+              <a href="https://polarion-docker.boesger.com/" class="footer-pill-link">Polarion Docker</a>
               <a href="https://www.linkedin.com/in/phillip-boesger-90691215a/" target="_blank" rel="noopener" class="footer-pill-link">
                 <img src="assets/images/linkedin.png" alt="" />LinkedIn</a>
               <a href="https://github.com/phillipboesger" target="_blank" rel="noopener" class="footer-pill-link">
@@ -385,9 +408,7 @@
       </footer>
     </div>
 
-    <script src="assets/js/network.js?v=20261015a"></script>
-    <script src="assets/js/site.js?v=20261016b"></script>
-    <script src="assets/js/home.js?v=20261015e"></script>
+    <script src="assets/js/site.js?v=20261218a"></script>
     <script>
       document.querySelectorAll(".footer-year").forEach(function (el) {
         el.textContent = new Date().getFullYear();
