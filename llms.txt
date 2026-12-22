@@ -25,7 +25,7 @@
 - [AI Enablement Hub](https://boesger.com/work/ai-enablement-hub): structured AI coaching for developers, from 149 EUR (materials access), team package on request
 - [Polarion MCP Server](https://polarion-mcp.boesger.com): open-source MCP server for the Polarion REST API (MIT)
 - [Polarion Docker](https://polarion-docker.boesger.com): containerized Polarion ALM setup (open source, MIT)
-- [Werkbuch Zeiten](https://boesger.com/work/werkbuch): time tracking for customer billing at carpentry businesses, phone app for employees on site, works offline
+- [Werkbuch](https://boesger.com/work/werkbuch): time tracking for customer billing at carpentry businesses, phone app for employees on site, works offline
 
 ## Brand colors
 
