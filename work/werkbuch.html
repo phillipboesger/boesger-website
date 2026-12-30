@@ -116,16 +116,12 @@
       .wb-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .wb-store { display: flex; align-items: center; gap: 18px; min-width: 0; padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--border-default); background: rgba(98, 214, 255, 0.06); color: inherit; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
       a.wb-store:hover, a.wb-store:focus-visible { border-color: var(--accent); background: rgba(98, 214, 255, 0.12); transform: translateY(-2px); }
-      .wb-store.is-soon { opacity: 0.72; }
       .wb-qr { flex: none; display: block; width: 120px; height: 120px; padding: 8px; border-radius: 12px; background: #fff; box-sizing: border-box; }
-      .wb-qr-soon { display: flex; align-items: center; justify-content: center; background: rgba(98, 214, 255, 0.08); border: 1px dashed var(--border-strong); color: var(--accent-glow); }
-      .wb-qr-soon svg { width: 40px; height: 40px; }
       .wb-store-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
       .wb-store-copy strong { color: #fff; font-size: 17px; }
       .wb-store-copy small { color: var(--text-muted); font-size: 13px; }
       .wb-store-copy b { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--accent-glow); font-size: 14px; font-weight: 700; }
       .wb-store-copy b svg { width: 16px; height: 16px; }
-      .is-soon .wb-store-copy b { color: var(--text-muted); }
       /* Scroll zoom: screenshots grow into place while they scroll into view (where the browser supports scroll timelines). */
       @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
@@ -194,7 +190,7 @@
           <a href="../work.html" class="back-link">← Back to work</a>
 
           <div class="product-hero" data-reveal>
-            <span class="product-badge">Android now · iPhone soon</span>
+            <span class="product-badge">Live on Android and iPhone</span>
             <h1>Werkbuch</h1>
             <p class="product-tagline">Hours per construction site, ready for the invoice.</p>
             <p class="product-subtitle">A phone app for the team on site and a web app for the office, built with a carpentry business in the Allgäu. It is a billing tool, not a time clock.</p>
@@ -357,7 +353,7 @@
 
           <section id="get-the-app" aria-labelledby="wb-store" data-reveal style="scroll-margin-top: 100px">
             <h2 class="section-title" id="wb-store" style="margin-top: 44px">Get the app</h2>
-            <p class="section-lead">The app is free on Google Play. The iPhone version follows soon. It is for employees of businesses that use Werkbuch.</p>
+            <p class="section-lead">The app is free on Google Play and in the App Store. It is for employees of businesses that use Werkbuch.</p>
             <div class="glass-panel store-panel">
               <div class="wb-stores">
                 <a class="wb-store" href="https://play.google.com/store/apps/details?id=com.boesger.zeitenReporting" target="_blank" rel="noopener">
@@ -368,14 +364,14 @@
                     <b>Scan or tap to install <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg></b>
                   </span>
                 </a>
-                <div class="wb-store is-soon" aria-disabled="true">
-                  <span class="wb-qr wb-qr-soon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span>
+                <a class="wb-store" href="https://apps.apple.com/de/app/id6829661478" target="_blank" rel="noopener">
+                  <img class="wb-qr" src="../assets/images/werkbuch-qr-app-store.svg" width="120" height="120" alt="QR code for Werkbuch in the App Store" />
                   <span class="wb-store-copy">
                     <strong>Apple App Store</strong>
                     <small>iPhone and iPad</small>
-                    <b>Coming soon</b>
+                    <b>Scan or tap to install <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg></b>
                   </span>
-                </div>
+                </a>
               </div>
               <p class="wb-invite-note">You need an invitation and a 6-digit invite code from your employer. <a href="https://werkbuch.boesger.com/app/">Installation steps (German)</a></p>
             </div>
